@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About — RDS Group</title>
+  <meta name="description" content="RDS Group provides professional technology, software development and business consulting services.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d2b">
+  <link rel="icon" type="image/webp" href="/assets/images/logo.webp">
+
+  <!-- ===== BASE CSS ===== -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+
+  <!-- ===== PAGE CSS ===== -->
+  <link rel="stylesheet" href="/assets/css/about.css">
+  <link rel="stylesheet" href="/assets/css/modern-overrides.css">
+</head>
+
+<body>
+
+<!-- ===== LAYOUT MOUNTS ===== -->
+<div id="header"></div>
+<main id="app"></main>
+<div id="footer"></div>
+
+
+<!-- ===== COMPONENTS ===== -->
+<script src="/assets/js/components/components.js"></script>
+
+<!-- ===== CORE ===== -->
+<script src="/assets/js/core/theme.js"></script>
+<script src="/assets/js/core/nav.js"></script>
+<script src="/assets/js/core/utils.js"></script>
+<script src="/assets/js/core/layout.js"></script>
+
+<!-- ===== PAGE ===== -->
+<script src="/assets/js/pages/about.js"></script>
+
+<!-- ===== RENDER ===== -->
+<script>
+  initTheme();
+  renderLayout(AboutPage);
+</script>
+
+<!-- ===== LOTTIE (if used on this page) ===== -->
+<script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js" defer></script>
+
+<script src="/assets/js/core/cms.js" defer></script>
+</body>
+</html>

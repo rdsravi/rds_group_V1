@@ -1,0 +1,106 @@
+[
+  {
+    "id": "home-hero-title",
+    "page": "home",
+    "key": "#homeHeroTitle",
+    "value": "RDS Group",
+    "active": true,
+    "attribute": "textContent"
+  },
+  {
+    "id": "home-hero-tag",
+    "page": "home",
+    "key": "#homeHeroTag",
+    "value": "IT & Digital Services Company",
+    "active": true,
+    "attribute": "textContent"
+  },
+  {
+    "id": "home-about-title",
+    "page": "home",
+    "key": ".home-about-content h2",
+    "value": "Who We Are",
+    "active": true,
+    "attribute": "textContent"
+  },
+  {
+    "id": "home-about-lead",
+    "page": "home",
+    "key": ".home-about-lead",
+    "value": "We are a technology-driven company building digital products that help startups and enterprises grow smarter and faster.",
+    "active": true,
+    "attribute": "textContent"
+  },
+  {
+    "id": "home-services-title",
+    "page": "home",
+    "key": ".home-services-head h2",
+    "value": "Our Services",
+    "active": true,
+    "attribute": "textContent"
+  },
+  {
+    "id": "home-services-intro",
+    "page": "home",
+    "key": ".home-services-head p",
+    "value": "We provide end-to-end digital solutions that help businesses innovate, scale, and lead in a competitive market.",
+    "active": true,
+    "attribute": "textContent"
+  },
+  {
+    "id": "home-blogs-title",
+    "page": "home",
+    "key": ".home-blogs-head h2",
+    "value": "Latest Blogs",
+    "active": true,
+    "attribute": "textContent"
+  },
+  {
+    "id": "home-clients-title",
+    "page": "home",
+    "key": ".home-clients-head h2",
+    "value": "Trusted by Teams Worldwide",
+    "active": true,
+    "attribute": "textContent"
+  },
+  {
+    "id": "about-hero-title",
+    "page": "about",
+    "key": ".page-hero-content .page-title",
+    "value": "About Us",
+    "active": true,
+    "attribute": "textContent"
+  },
+  {
+    "id": "about-intro-title",
+    "page": "about",
+    "key": ".about-intro-text h2",
+    "value": "Who We Are",
+    "active": true,
+    "attribute": "textContent"
+  },
+  {
+    "id": "about-intro-lead",
+    "page": "about",
+    "key": ".about-intro-text .lead",
+    "value": "RDS Group is a technology-driven company focused on building scalable, secure, and future-ready digital products for startups and enterprises.",
+    "active": true,
+    "attribute": "textContent"
+  },
+  {
+    "id": "about-trust-title",
+    "page": "about",
+    "key": ".about-trust-title",
+    "value": "Why Clients Trust RDS Group",
+    "active": true,
+    "attribute": "textContent"
+  },
+  {
+    "id": "services-hero-title",
+    "page": "services",
+    "key": ".page-hero-content .page-title",
+    "value": "Our Services",
+    "active": true,
+    "attribute": "textContent"
+  }
+]

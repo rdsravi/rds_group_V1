@@ -1,0 +1,454 @@
+/* ===============================
+GLOBAL
+================================ */
+
+.center{
+  text-align:center;
+  }
+  
+  .container{
+  max-width:1200px;
+  margin:auto;
+  }
+  
+  .services-section{
+  padding:100px 60px;
+  background:var(--bg);
+  }
+  
+  
+  
+  /* ===============================
+  HERO SECTION
+  ================================ */
+  
+  .services-hero{
+
+    position:relative;
+    
+    height:55vh;
+    min-height:360px;
+    
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    
+    text-align:center;
+    
+    background:
+    linear-gradient(135deg,var(--accent-soft),var(--bg));
+    
+    overflow:hidden;
+    
+    }
+  
+  /* glow animation */
+  
+  .services-hero::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+    linear-gradient(transparent 100%, var(--border) 97%),
+    linear-gradient(90deg, transparent 100%, var(--border) 97%),
+     linear-gradient(135deg, #101d2b, #087d9e) center/cover no-repeat fixed;
+    opacity: 0.2;
+    z-index: 0;
+    
+    }
+  
+  @keyframes heroGlow{
+  
+  from{ transform:translateY(-40px); }
+  
+  to{ transform:translateY(40px); }
+  
+  }
+  
+  .services-hero h1{
+  
+  font-size:3rem;
+  margin-bottom:16px;
+  
+  color:var(--accent);
+  
+  }
+  
+  .services-hero p{
+  
+  max-width:720px;
+  margin:auto;
+  
+  opacity:.85;
+  
+  line-height:1.6;
+  
+  color:var(--text);
+  
+  }
+  
+  
+  
+  /* ===============================
+  CATEGORY CARD (3D CONTAINER)
+  ================================ */
+ .category-card{
+padding:70px;
+margin-bottom:100px;
+border-radius:28px;
+background:var(--bg);
+border:1px solid var(--border);
+position:relative;
+overflow:hidden;
+transition:.35s;
+}
+
+/* BLURRED GIF BACKGROUND */
+
+.category-card::before{
+
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+  linear-gradient(transparent 100%, var(--border) 97%),
+  linear-gradient(90deg, transparent 100%, var(--border) 97%),
+   linear-gradient(135deg, #101d2b, #087d9e) center/cover no-repeat fixed;
+  opacity: 0.2;
+  z-index: 0;
+
+}
+
+
+/* KEEP CONTENT ABOVE GIF */
+
+.category-card > *{
+position:relative;
+z-index:1;
+}
+  
+  
+  /* ===============================
+  CATEGORY HEADER
+  ================================ */
+
+
+.category-top{
+
+  display:flex;
+  align-items:center;
+  gap:40px;
+  
+  margin-bottom:50px;
+  
+  }
+  
+  /* LOTTIE ANIMATION */
+
+  .category-animation{
+
+    flex:0 0 160px;
+    
+    transition:transform .4s;
+    
+    }
+    
+    .category-card:hover .category-animation{
+    
+    transform:scale(1.08);
+    
+    }
+  
+  /* CATEGORY INFO */
+  
+  .category-info{
+  
+  flex:1;
+  
+  }
+  
+.category-info h2{
+
+font-size:2.3rem;
+margin-bottom:10px;
+
+color:var(--accent);
+position:relative;
+
+}
+
+.category-info h2::after{
+
+content:"";
+
+display:block;
+
+width:70px;
+height:3px;
+
+background:var(--accent);
+
+margin-top:10px;
+
+border-radius:10px;
+
+}
+  
+  .category-desc{
+  
+  max-width:700px;
+  
+  margin-top:10px;
+  
+  opacity:.8;
+  
+  line-height:1.6;
+  
+  color:var(--text);
+  
+  }
+  
+  
+  
+  /* ===============================
+  SERVICES GRID
+  ================================ */
+  
+  .services-grid{
+
+    display:grid;
+    
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    
+    gap:28px;
+    
+    margin-top:30px;
+    
+    }
+  
+  
+  
+  /* ===============================
+  SERVICE CARD
+  ================================ */
+  
+  .service-card{
+
+    padding:30px;
+    
+    border-radius:18px;
+    
+    background:var(--card);
+    
+    border:1px solid var(--border);
+    
+    transition:.35s;
+    
+    text-align:left;
+    
+    position:relative;
+    
+    overflow:hidden;
+    
+    }
+    
+    /* tech accent bar */
+    
+    .service-card::after{
+    
+    content:"";
+    
+    position:absolute;
+    
+    left:0;
+    top:0;
+    bottom:0;
+    
+    width:3px;
+    
+    background:var(--accent);
+    
+    opacity:.3;
+    
+    transition:.3s;
+    
+    }
+    
+    .service-card:hover::after{
+    opacity:1;
+    }
+    
+    .service-card:hover{
+    
+    transform:translateY(-8px);
+    
+    border-color:var(--accent);
+    
+    box-shadow:0 20px 60px rgba(0,0,0,0.25);
+    
+    }
+  
+  
+  
+    .service-card h3{
+
+      color:var(--accent);
+      
+      margin-bottom:12px;
+      
+      font-size:1.25rem;
+      
+      font-weight:600;
+      
+      }
+  
+  .service-desc{
+  
+  opacity:.9;
+  
+  margin-bottom:14px;
+  
+  line-height:1.6;
+  
+  color:var(--muted);
+  
+  }
+  
+  .service-features{
+  
+  list-style:none;
+  padding:0;
+  margin:0;
+  
+  }
+  
+  .service-features li{
+
+    font-size:14px;
+    
+    opacity:.9;
+    
+    margin-bottom:8px;
+    
+    color:var(--muted);
+    
+    display:flex;
+    align-items:center;
+    gap:8px;
+    
+    }
+
+  
+  
+  
+  /* ===============================
+  CTA SECTION
+  ================================ */
+  
+  .services-cta{
+  
+  padding:120px 60px;
+  
+  background:var(--bg);
+  
+  }
+  
+  .cta-box{
+
+    text-align:center;
+    
+    padding:80px 60px;
+    
+    border-radius:26px;
+    
+    background:
+    linear-gradient(135deg, #101d2b, #087d9e) center/cover no-repeat fixed;
+    
+    border:1px solid var(--border);
+    
+    box-shadow:0 30px 80px rgba(0,0,0,0.15);
+    
+    }
+  
+  .cta-box h2{
+  
+  font-size:2.5rem;
+  
+  margin-bottom:14px;
+  
+  color:var(--accent);
+  
+  }
+  
+  .cta-box p{
+  
+  opacity:.9;
+  
+  margin-bottom:28px;
+  
+  font-size:1.1rem;
+  
+  color:white;
+  
+  }
+  
+  
+  
+  /* CTA BUTTON */
+  
+  .btn-primary{
+  
+  display:inline-block;
+  
+  padding:14px 28px;
+  
+  border-radius:10px;
+  
+  background:var(--accent);
+  
+  color:var(--accent-contrast);
+  
+  font-weight:600;
+  
+  text-decoration:none;
+  
+  transition:.3s;
+  
+  }
+  
+  .btn-primary:hover{
+  
+  transform:translateY(-3px);
+  
+  filter:brightness(1.1);
+  
+  }
+
+
+
+  /* ===============================
+RESPONSIVE
+================================ */
+
+@media (max-width:768px){
+
+  .services-section{
+  padding:80px 20px;
+  }
+  
+  .category-card{
+  padding:40px 25px;
+  }
+  
+  .category-top{
+  
+  flex-direction:column;
+  text-align:center;
+  
+  }
+  
+  .category-animation{
+  margin-bottom:10px;
+  }
+  
+  }

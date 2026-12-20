@@ -1,0 +1,19 @@
+{
+  "siteName": "RDS Group",
+  "tagline": "Technology that moves business forward",
+  "logo": "/assets/images/logo.webp",
+  "email": "contact@rdsgrouporg.com",
+  "phone": "+91 7376200473",
+  "address": "India",
+  "linkedin": "https://www.linkedin.com/company/rdsgroup/",
+  "facebook": "https://www.facebook.com/rdsgroup.tech/",
+  "instagram": "https://www.instagram.com/rdsgroup.tech/",
+  "x": "https://x.com/rds_group/",
+  "primaryColor": "#079bc2",
+  "accentColor": "#ff4b16",
+  "navyColor": "#101d2b",
+  "themeDefault": "light",
+  "metaTitle": "RDS Group | IT, Software & Business Consulting",
+  "metaDescription": "RDS Group delivers mobile app development, web development, custom software and business consulting solutions.",
+  "ogImage": "/assets/images/logo.webp"
+}

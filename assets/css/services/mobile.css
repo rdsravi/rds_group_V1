@@ -1,0 +1,518 @@
+/* ================= MOBILE HERO ================= */
+
+.mobiledev-hero {
+  position: relative;
+  min-height: 90vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.mobiledev-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+  linear-gradient(transparent 100%, var(--border) 97%),
+  linear-gradient(90deg, transparent 100%, var(--border) 97%),
+   url("/assets/images/gif/wave.webp") center/cover no-repeat fixed;
+  opacity: 0.2;
+  z-index: 0;
+}
+
+
+.mobiledev-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.mobiledev-hero-badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.mobiledev-hero h1 {
+  font-size: 50px;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.mobiledev-hero h1 span {
+  color: var(--accent);
+}
+
+.mobiledev-hero p {
+  font-size: 18px;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+.mobiledev-hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.mobiledev-btn-primary {
+  background: var(--accent);
+  color: #fff;
+  padding: 14px 26px;
+  border-radius: 14px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.mobiledev-btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,.2);
+}
+
+.mobiledev-btn-secondary {
+  border: 1px solid var(--border);
+  padding: 14px 26px;
+  border-radius: 14px;
+  transition: .3s;
+}
+
+.mobiledev-btn-secondary:hover {
+  background: var(--card);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .mobiledev-hero h1 {
+    font-size: 34px;
+  }
+
+  .mobiledev-hero p {
+    font-size: 16px;
+  }
+}
+  
+  
+/* ================= MOBILE INTRO ================= */
+
+.mobiledev-intro {
+  padding: 120px 20px;
+}
+
+.mobiledev-intro-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.mobiledev-intro-text h2 {
+  font-size: 40px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.mobiledev-intro-text h2 span {
+  color: var(--accent);
+}
+
+.mobiledev-intro-lead {
+  font-size: 18px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.mobiledev-intro-text p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.mobiledev-intro-points {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.mobiledev-intro-points li {
+  position: relative;
+  padding-left: 28px;
+  font-size: 15px;
+}
+
+.mobiledev-intro-points li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.mobiledev-intro-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.mobiledev-intro-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .mobiledev-intro-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 50px;
+  }
+
+  .mobiledev-intro-points li {
+    padding-left: 0;
+  }
+
+  .mobiledev-intro-points li::before {
+    display: none;
+  }
+}
+  
+
+  /* ================= PLATFORMS ================= */
+
+.mobiledev-platforms {
+  padding: 120px 20px;
+  background: linear-gradient(
+    180deg,
+    var(--card),
+    var(--bg)
+  );
+}
+
+.mobiledev-section-head {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 80px;
+}
+
+.mobiledev-section-head h2 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.mobiledev-section-head p {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.mobiledev-platforms-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+}
+
+.mobiledev-platform-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 35px;
+  transition: .4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.mobiledev-platform-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--accent);
+  box-shadow: 0 30px 70px rgba(0,0,0,.1);
+}
+
+.platform-media {
+  height: 120px;
+  margin-bottom: 20px;
+}
+
+.platform-media lottie-player {
+  width: 100%;
+  height: 100%;
+}
+
+.mobiledev-platform-card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+.mobiledev-platform-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+
+.mobiledev-platform-card ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.mobiledev-platform-card ul li {
+  font-size: 14px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.mobiledev-platform-card ul li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+  
+  
+/* ================= MOBILE FEATURES ================= */
+
+.mobiledev-features {
+  padding: 120px 20px;
+  background: var(--card);
+}
+
+.mobiledev-features-grid {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 35px;
+}
+
+.mobiledev-feature-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px;
+  transition: .35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.mobiledev-feature-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent-soft), transparent 60%);
+  opacity: 0;
+  transition: .4s ease;
+}
+
+.mobiledev-feature-card:hover::after {
+  opacity: .4;
+}
+
+.mobiledev-feature-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent);
+  box-shadow: 0 25px 60px rgba(0,0,0,.08);
+}
+
+.mobiledev-feature-card h4 {
+  font-size: 17px;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+
+.mobiledev-feature-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+  
+  
+  
+/* ================= MOBILE PROCESS ================= */
+
+.mobiledev-process {
+  padding: 120px 20px;
+  background: linear-gradient(
+    180deg,
+    var(--bg),
+    var(--card)
+  );
+}
+
+.mobiledev-process-timeline {
+  max-width: 1000px;
+  margin: 80px auto 0;
+  position: relative;
+  padding-left: 40px;
+}
+
+.mobiledev-process-timeline::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--border);
+}
+
+.mobile-process-item {
+  position: relative;
+  margin-bottom: 60px;
+}
+
+.mobile-process-number {
+  position: absolute;
+  left: -2px;
+  width: 40px;
+  height: 40px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+
+.mobile-process-content {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 20px;
+  margin-left: 40px;
+  transition: .3s ease;
+}
+
+.mobile-process-content:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 25px 60px rgba(0,0,0,.08);
+}
+
+.mobile-process-content h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+
+.mobile-process-content p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .mobiledev-process-timeline {
+    padding-left: 20px;
+  }
+
+  .mobile-process-number {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .mobile-process-content {
+    margin-left: 30px;
+  }
+}
+  
+  
+  /* ================= MOBILE CTA ================= */
+
+.mobiledev-cta {
+  position: relative;
+  padding: 140px 20px;
+  text-align: center;
+  background: url("/assets/images/gif/world_earth.webp") center/cover no-repeat fixed;
+  color: #fff;
+  overflow: hidden;
+}
+
+.mobiledev-cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.3);
+  backdrop-filter: blur(6px);
+}
+
+.mobiledev-cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: auto;
+}
+
+.mobiledev-cta-animation {
+  height: 160px;
+  margin-bottom: 30px;
+}
+
+.mobiledev-cta-animation lottie-player {
+  width: 100%;
+  height: 100%;
+}
+
+.mobiledev-cta-inner h2 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.mobiledev-cta-inner p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  opacity: .95;
+}
+
+.mobiledev-cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.mobiledev-cta-trust {
+  font-size: 14px;
+  opacity: .9;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .mobiledev-cta-inner h2 {
+    font-size: 30px;
+  }
+
+  .mobiledev-cta-inner p {
+    font-size: 16px;
+  }
+}

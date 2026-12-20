@@ -1,0 +1,479 @@
+/* ================= BRANDING HERO ================= */
+
+.branding-hero {
+  position: relative;
+  min-height: 90vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.branding-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+  linear-gradient(transparent 100%, var(--border) 97%),
+  linear-gradient(90deg, transparent 100%, var(--border) 97%),
+   url("/assets/images/gif/wave.webp") center/cover no-repeat fixed;
+  opacity: 0.2;
+  z-index: 0;
+}
+
+.branding-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+}
+
+/* Badge */
+
+.branding-hero-badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Title */
+
+.branding-hero h1 {
+  font-size: 50px;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.branding-hero h1 span {
+  color: var(--accent);
+}
+
+/* Text */
+
+.branding-hero p {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+/* Buttons */
+
+.branding-hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.branding-btn-primary {
+  background: var(--accent);
+  color: #fff;
+  padding: 14px 26px;
+  border-radius: 14px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.branding-btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,.2);
+}
+
+.branding-btn-secondary {
+  border: 1px solid var(--border);
+  padding: 14px 26px;
+  border-radius: 14px;
+}
+
+.branding-btn-secondary:hover {
+  background: var(--card);
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+  .branding-hero h1 {
+    font-size: 34px;
+  }
+
+  .branding-hero p {
+    font-size: 16px;
+  }
+
+}
+  
+  
+
+/* ================= BRAND STORY ================= */
+
+.branding-story {
+  padding: 120px 20px;
+}
+
+.branding-story-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* Title */
+
+.branding-story-text h2 {
+  font-size: 40px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.branding-story-text h2 span {
+  color: var(--accent);
+}
+
+/* Lead */
+
+.branding-story-lead {
+  font-size: 18px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.branding-story-text p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+/* Points */
+
+.branding-story-points {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.branding-story-points li {
+  position: relative;
+  padding-left: 28px;
+  font-size: 15px;
+}
+
+.branding-story-points li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* Button */
+
+.branding-story-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.branding-story-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+/* Media Box */
+
+/* .branding-story-media-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 35px;
+  box-shadow: 0 30px 60px rgba(0,0,0,.08);
+  transition: .4s ease;
+} */
+
+.branding-story-media-box:hover {
+  transform: translateY(-8px);
+}
+
+.branding-story-media-box lottie-player {
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+  .branding-story-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 50px;
+  }
+
+  .branding-story-points li {
+    padding-left: 0;
+  }
+
+  .branding-story-points li::before {
+    display: none;
+  }
+
+}
+
+
+
+/* ================= BRANDING SERVICES ================= */
+
+.branding-services {
+  padding: 120px 20px;
+  background: var(--card);
+}
+
+.branding-services-head {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 80px;
+}
+
+.branding-services-head h2 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.branding-services-head p {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* Grid */
+
+.branding-services-grid {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 35px;
+}
+
+/* Card */
+
+.branding-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 30px;
+  transition: .35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.branding-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    var(--accent-soft),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: .4s ease;
+}
+
+.branding-card:hover::after {
+  opacity: .4;
+}
+
+.branding-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent);
+  box-shadow: 0 25px 60px rgba(0,0,0,.08);
+}
+
+.branding-card h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+.branding-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+
+
+/* ================= BRANDING PROCESS ================= */
+
+.branding-process {
+  padding: 120px 20px;
+  background: linear-gradient(
+    180deg,
+    var(--bg),
+    var(--card)
+  );
+}
+
+.branding-process-head {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 80px;
+}
+
+.branding-process-head h2 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.branding-process-head p {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* Grid */
+
+.branding-process-grid {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 30px;
+}
+
+/* Step Card */
+
+.branding-step {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 35px 28px;
+  text-align: center;
+  transition: .35s ease;
+}
+
+.branding-step:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent);
+  box-shadow: 0 25px 60px rgba(0,0,0,.08);
+}
+
+/* Step Number */
+
+.branding-step span {
+  display: inline-block;
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.branding-step h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+.branding-step p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+
+
+/* ================= BRANDING CTA ================= */
+
+.branding-cta {
+  position: relative;
+  padding: 140px 20px;
+  text-align: center;
+  background:
+  url("/assets/images/gif/world_earth.webp")
+  center / cover no-repeat fixed;
+  color: #fff;
+  overflow: hidden;
+}
+
+.branding-cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.3);
+  backdrop-filter: blur(6px);
+}
+
+.branding-cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: auto;
+}
+
+.branding-cta-animation {
+  height: 160px;
+  margin-bottom: 30px;
+}
+
+.branding-cta-animation lottie-player {
+  width: 100%;
+  height: 100%;
+}
+
+.branding-cta-inner h2 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.branding-cta-inner p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  opacity: .95;
+}
+
+.branding-cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.branding-cta-note {
+  font-size: 14px;
+  opacity: .9;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+  .branding-cta-inner h2 {
+    font-size: 30px;
+  }
+
+  .branding-cta-inner p {
+    font-size: 16px;
+  }
+
+}

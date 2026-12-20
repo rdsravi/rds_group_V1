@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "role": "Flutter Developer",
+    "location": "Lucknow / Remote",
+    "type": "Full-Time",
+    "experience": "1–3 Years",
+    "description": "<p>We are looking for a passionate <strong>Flutter Developer</strong> to design, develop, and maintain high-quality mobile and web applications. You will work on real-world products used by thousands of users.</p><p>You will collaborate closely with UI/UX designers, backend engineers, and product managers to transform ideas into scalable digital solutions. This role is ideal for someone who enjoys building clean interfaces, writing maintainable code, and solving real business problems.</p><p>At RDS Group, we encourage innovation, ownership, and continuous learning. You will get the opportunity to work on diverse projects including startups, enterprise systems, dashboards, and automation tools.</p>",
+    "requirements": [
+      "Strong experience with Flutter & Dart",
+      "Understanding of REST APIs and JSON",
+      "Experience with Firebase or similar backend services",
+      "Knowledge of state management (GetX, Riverpod, Provider, Bloc)",
+      "Good understanding of UI/UX principles",
+      "Ability to write clean, scalable, and maintainable code",
+      "Basic Git/GitHub workflow knowledge",
+      "Problem-solving mindset and attention to detail"
+    ]
+  },
+  {
+    "id": 2,
+    "role": "Sales Manager",
+    "location": "Lucknow",
+    "type": "Full-Time",
+    "experience": "2–5 Years",
+    "description": "<p>We are seeking a driven <strong>Sales Manager</strong> to lead our growth initiatives and expand our client base across digital services.</p><p>You will be responsible for identifying new business opportunities, managing leads, building relationships with clients, and closing deals. This role requires a mix of strategic thinking, communication excellence, and execution.</p><p>You will work closely with the technical and marketing teams to craft proposals, presentations, and solutions that match client needs. Your success will directly impact the company’s growth and market presence.</p>",
+    "requirements": [
+      "Proven experience in sales or business development",
+      "Excellent communication & negotiation skills",
+      "Ability to manage leads and sales pipeline",
+      "Experience in IT / Digital services is a plus",
+      "Strong presentation and proposal skills",
+      "Target-driven and performance-oriented mindset",
+      "Ability to build long-term client relationships",
+      "Basic understanding of CRM tools"
+    ]
+  },
+  {
+    "id": 3,
+    "role": "Operations Executive",
+    "location": "Lucknow",
+    "type": "Full-Time",
+    "experience": "0–2 Years",
+    "description": "<p>We are hiring an <strong>Operations Executive</strong> to support our internal processes, team coordination, and daily workflows.</p><p>This role is perfect for someone who enjoys organizing tasks, managing communication, and ensuring smooth operations across departments. You will assist in scheduling, documentation, reporting, and internal coordination.</p><p>You will work closely with management, developers, and sales teams to keep projects running smoothly. This is a great opportunity for freshers to learn how a modern tech company operates.</p>",
+    "requirements": [
+      "Strong organizational and communication skills",
+      "Ability to coordinate between teams",
+      "Basic computer and office software knowledge",
+      "Problem-solving mindset",
+      "Time management and multitasking skills",
+      "Freshers are welcome",
+      "Willingness to learn and grow",
+      "Positive and proactive attitude"
+    ]
+  }
+]
