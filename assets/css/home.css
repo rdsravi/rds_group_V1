@@ -16,11 +16,11 @@
     background:
       linear-gradient(transparent 100%, var(--border) 97%),
       linear-gradient(90deg, transparent 100%, var(--border) 97%),
-      url("../images/gif/ert_loop.gif");
+      url("../images/gif/rotate.gif");
     background-size: cover;
     background-position: center;
     background-repeat: repeat, repeat, no-repeat;
-    opacity: 0.2;
+    opacity: 0.1;
     /* transform: translateZ(-620px) scale(1.4); */
     filter: blur(0.6px);
   }
