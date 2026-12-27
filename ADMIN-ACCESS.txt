@@ -1,6 +1,0 @@
-RDS GROUP ADMIN ACCESS
-======================
-Admin login: /admin/login.php
-User ID: rdsadmin
-The initial password is provided in the ChatGPT handoff message. Change it immediately after first login.
-Do not publish this file or share credentials. Keep /private/ blocked from web access.

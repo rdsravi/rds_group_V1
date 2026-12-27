@@ -6,7 +6,7 @@
   display: grid;
   place-items: center;
   text-align: center;
-  background: url("../images/gif/internet_streaming.webp") center / cover no-repeat;
+  background: url("../images/gif/internet_streaming.gif") center / cover no-repeat;
   overflow: hidden;
 }
 .contact-hero-overlay {

@@ -1,1 +1,287 @@
-(()=>{'use strict';const collections=['settings','services','blogs','careers','portfolio','clients','testimonials','pages','navigation','enquiries','applications'];let csrf='',state={},active='dashboard';const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const schemas={services:[['id','ID'],['title','Title'],['category','Category'],['url','Page URL'],['description','Description'],['image','Image URL'],['active','Published']],blogs:[['id','ID'],['title','Title'],['date','Date'],['excerpt','Short summary'],['image','Featured image URL'],['content','Article content'],['active','Published']],careers:[['id','ID'],['role','Job title'],['location','Location'],['type','Employment type'],['experience','Experience'],['description','Job description (HTML allowed)'],['requirements','Requirements (one per line)'],['active','Published']],portfolio:[['id','ID'],['title','Project title'],['category','Category'],['description','Description'],['image','Image URL'],['url','Project URL'],['active','Published']],clients:[['id','ID'],['name','Client name'],['image','Logo URL'],['url','Website URL'],['active','Published']],testimonials:[['id','ID'],['name','Client name'],['designation','Designation'],['company','Company'],['quote','Testimonial'],['image','Photo URL'],['active','Published']],pages:[['id','ID'],['page','Page slug (home, about, services, or * )'],['key','CSS selector (e.g. .home-about-content h2)'],['value','Content value'],['active','Published']],navigation:[['id','ID'],['label','Menu label'],['url','URL'],['order','Display order'],['active','Visible']]};async function api(url,opts={}){const h={...(opts.headers||{})};if(!(opts.body instanceof FormData))h['Content-Type']='application/json';if(csrf)h['X-CSRF-Token']=csrf;const r=await fetch(url,{...opts,headers:h});const j=await r.json();if(!r.ok||!j.ok)throw Error(j.message||'Request failed');return j;}async function init(){try{const s=await api('/api/auth.php?action=status');if(!s.authenticated){location.href='/admin/login.php';return;}csrf=s.csrf;for(const c of collections){try{state[c]=(await api('/api/cms.php?collection='+c)).data;}catch{state[c]=c==='settings'?{}:[];}}render();}catch(e){$('#adminRoot').innerHTML='<p class="error">'+esc(e.message)+'</p>';}}function navItems(){return [['dashboard','Overview','▦'],['settings','Website settings','⚙'],['services','Services','◇'],['blogs','Blogs','▤'],['careers','Careers','♧'],['portfolio','Portfolio','▣'],['clients','Clients','◎'],['testimonials','Testimonials','❝'],['pages','Page content','▧'],['navigation','Navigation','☰'],['media','Media library','▧'],['enquiries','Enquiries','✉'],['applications','Applications','♙']];}function render(){const nav=navItems();$('#adminRoot').innerHTML=`<aside class="sidebar"><a class="admin-brand" href="/"><img src="/assets/images/logo.webp" alt=""><span>RDS <b>GROUP</b><small>CONTROL PANEL</small></span></a><nav>${nav.map(([id,n,ic])=>`<button data-nav="${id}" class="nav-item ${active===id?'active':''}"><i>${ic}</i>${n}</button>`).join('')}</nav><button id="logout" class="logout">↪ Sign out</button></aside><main class="admin-main"><header class="topbar"><div><span class="eyebrow">WEBSITE MANAGEMENT</span><h1>${nav.find(x=>x[0]===active)?.[1]||'Overview'}</h1></div><div class="top-actions"><span class="admin-user">${esc((window.RDS_ADMIN_USER||'Administrator'))}</span><a class="view-site" href="/" target="_blank" rel="noopener">View website ↗</a></div></header><section id="panel" class="panel"></section></main>`;document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{active=b.dataset.nav;render();});$('#logout').onclick=logout;drawPanel();}function drawPanel(){const p=$('#panel');if(active==='dashboard'){p.innerHTML=`<div class="stats">${[['Services',state.services?.length||0],['Published blogs',(state.blogs||[]).filter(x=>x.active!==false).length],['Open positions',(state.careers||[]).filter(x=>x.active!==false).length],['New enquiries',(state.enquiries||[]).filter(x=>x.status==='new').length]].map(x=>`<article class="stat"><span>${x[0]}</span><strong>${x[1]}</strong></article>`).join('')}</div><article class="welcome"><p class="eyebrow">RDS GROUP CMS</p><h2>Your website, managed in one place.</h2><p>Manage services, articles, jobs, projects, clients, testimonials, page copy, navigation and enquiries. Updates are saved in protected JSON data files.</p><div class="quick-actions"><button class="btn" data-go="settings">Website settings</button><button class="btn secondary" data-go="services">Manage services</button></div></article><article class="editor"><h2>Change administrator password</h2><form id="passwordForm" class="form-grid"><label>Current password<input type="password" name="oldPassword" required autocomplete="current-password"></label><label>New password<input type="password" name="newPassword" minlength="12" required autocomplete="new-password"></label><button class="btn">Update password</button></form></article><div class="notice"><b>Security:</b> Keep HTTPS enabled and back up the <code>assets/data/cms/</code> and <code>private/</code> directories regularly.</div>`;p.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{active=b.dataset.go;render();});$('#passwordForm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));try{await api('/api/auth.php?action=change-password',{method:'POST',body:JSON.stringify(d)});e.currentTarget.reset();toast('Password updated');}catch(err){alert(err.message);}};return;}if(active==='media'){p.innerHTML='<div class="toolbar"><p>Uploaded images. Copy a URL into a service, blog, client or project record.</p><label class="btn upload-button">+ Upload image<input type="file" id="mediaUpload" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label></div><div id="mediaGrid" class="media-grid">Loading media…</div>';loadMedia();$('#mediaUpload').onchange=e=>uploadFile(e.target.files[0],()=>loadMedia());return;}if(active==='settings'){const d=state.settings||{};const fields=Object.entries(d).map(([k,v])=>`<label>${esc(k)}<input name="${esc(k)}" value="${esc(v)}"></label>`).join('');p.innerHTML=`<article class="editor"><h2>Brand and contact settings</h2><form id="settingsForm"><div class="form-grid">${fields}</div><div class="upload-row"><label>Upload logo<input type="file" id="logoUpload" accept="image/png,image/jpeg,image/webp"></label><button type="button" class="small-btn" id="uploadLogo">Upload image</button></div><button class="btn">Save settings</button></form></article>`;$('#settingsForm').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.currentTarget));save('settings',o);};$('#uploadLogo').onclick=()=>uploadFile($('#logoUpload').files[0],url=>{const input=$('#settingsForm [name="logo"]');if(input)input.value=url;});return;}if(['enquiries','applications'].includes(active)){const rows=state[active]||[];p.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Subject / Role</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows.map((x,i)=>`<tr><td>${esc(x.date)}</td><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.subject||x.role||'')}</td><td><select data-status="${i}"><option ${x.status==='new'?'selected':''}>new</option><option ${x.status==='contacted'?'selected':''}>contacted</option><option ${x.status==='closed'?'selected':''}>closed</option></select></td><td><button class="small-btn danger" data-delete="${i}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6">No submissions yet.</td></tr>'}</tbody></table></div>`;p.querySelectorAll('[data-status]').forEach(s=>s.onchange=()=>{rows[+s.dataset.status].status=s.value;save(active,rows);});p.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Delete this submission?')){rows.splice(+b.dataset.delete,1);save(active,rows);}});return;}const rows=active==='settings'?[]:(state[active]||[]);p.innerHTML=`<div class="toolbar"><p>Manage ${esc(active)}. Page content entries target a specific page slug and CSS selector. Use plain text by default; advanced JSON is for trusted attributes or approved HTML only.</p><button class="btn" id="add">+ Add item</button></div><div class="record-list">${rows.map((x,i)=>`<article class="record"><div><b>${esc(x.title||x.name||x.role||x.label||x.id||'Untitled')}</b><small>${esc(x.description||x.excerpt||x.quote||x.url||x.page||'')}</small><span class="pill ${x.active===false?'muted':''}">${x.active===false?'Draft':'Published'}</span></div><div class="record-actions"><button data-edit="${i}" class="small-btn">Edit</button><button data-delete="${i}" class="small-btn danger">Delete</button></div></article>`).join('')||'<div class="empty">No records yet. Add your first item.</div>'}</div><dialog id="editDialog" class="edit-dialog"><form id="recordForm"><h2 id="dialogTitle">Edit record</h2><div id="recordFields" class="form-grid"></div><details><summary>Advanced JSON editor</summary><textarea name="json" rows="12" spellcheck="false"></textarea></details><div class="upload-row"><label>Upload image<input type="file" id="recordImage" accept="image/png,image/jpeg,image/webp,image/gif"></label><button type="button" class="small-btn" id="uploadImage">Upload image</button></div><div class="dialog-actions"><button type="button" class="small-btn" id="cancel">Cancel</button><button class="btn">Save record</button></div></form></dialog>`;const dialog=$('#editDialog'),schema=schemas[active]||[['id','ID'],['title','Title'],['description','Description'],['active','Published']];let editIndex=-1,current={};function showEditor(obj,index){editIndex=index;current={...obj};$('#dialogTitle').textContent=index<0?'Add '+active.slice(0,-1):'Edit '+active.slice(0,-1);$('#recordFields').innerHTML=schema.map(([k,label])=>{const val=current[k]??(k==='active'?true:'');if(k==='active')return `<label class="check-label"><input type="checkbox" name="${k}" ${val!==false?'checked':''}> ${label}</label>`;const area=['content','description','quote','value','requirements','excerpt'].includes(k);const value=Array.isArray(val)?val.join('\n'):val;return `<label>${label}${area?`<textarea name="${k}" rows="5">${esc(value)}</textarea>`:`<input name="${k}" value="${esc(value)}" ${k==='id'&&index>=0?'readonly':''}>`}</label>`;}).join('');$('#recordForm [name=json]').value=JSON.stringify(current,null,2);dialog.showModal();}$('#add').onclick=()=>showEditor({id:active.slice(0,-1)+'-'+Date.now(),active:true},-1);p.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>showEditor(rows[+b.dataset.edit],+b.dataset.edit));p.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Delete this record?')){rows.splice(+b.dataset.delete,1);save(active,rows);}});$('#cancel').onclick=()=>dialog.close();$('#uploadImage').onclick=()=>uploadFile($('#recordImage').files[0],url=>{const target=$('#recordFields [name="image"]');if(target)target.value=url;else alert('This content type has no image field. Add an image field in advanced JSON if required.');});$('#recordForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.currentTarget),obj={...current};schema.forEach(([k])=>{if(k==='active'){obj[k]=$('#recordFields [name="active"]').checked;return;}if(fd.has(k)){const v=String(fd.get(k));obj[k]=k==='requirements'?v.split('\n').map(x=>x.trim()).filter(Boolean):v;}});const advanced=fd.get('json');const originalJSON=JSON.stringify(current,null,2);if(advanced&&advanced!==originalJSON){try{const parsed=JSON.parse(advanced);Object.assign(obj,parsed);}catch(err){alert('Advanced JSON is invalid: '+err.message);return;}}const next=[...rows];if(editIndex<0)next.push(obj);else next[editIndex]=obj;await save(active,next);dialog.close();};}async function loadMedia(){const grid=$('#mediaGrid');try{const j=await api('/api/media.php');grid.innerHTML=j.items.length?j.items.map(x=>`<article class="media-card"><img loading="lazy" src="${esc(x.url)}" alt=""><code>${esc(x.url)}</code><small>${(x.size/1024).toFixed(1)} KB</small><div><button class="small-btn" data-copy="${esc(x.url)}">Copy URL</button><button class="small-btn danger" data-remove="${esc(x.name)}">Delete</button></div></article>`).join(''):'<p>No images uploaded yet.</p>';grid.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{await navigator.clipboard.writeText(b.dataset.copy);toast('URL copied');});grid.querySelectorAll('[data-remove]').forEach(b=>b.onclick=async()=>{if(confirm('Delete this image? Existing pages that use it will no longer display it.')){await api('/api/media.php',{method:'DELETE',body:JSON.stringify({name:b.dataset.remove})});loadMedia();}});}catch(e){grid.textContent=e.message;}}async function uploadFile(file,done){if(!file){alert('Choose an image first.');return;}const fd=new FormData();fd.append('file',file);try{const r=await api('/api/media.php',{method:'POST',body:fd});done(r.url);toast('Image uploaded');}catch(e){alert(e.message);}}async function save(collection,data){try{await api('/api/cms.php',{method:'POST',body:JSON.stringify({collection,data})});state[collection]=data;render();toast('Saved successfully');}catch(e){alert(e.message);}}async function logout(){try{await api('/api/auth.php?action=logout',{method:'POST',body:'{}'});}finally{location.href='/admin/login.php';}}function toast(t){const n=document.createElement('div');n.className='toast';n.textContent=t;document.body.append(n);setTimeout(()=>n.remove(),2200);}init();})();
+const BLOG_API = "../assets/api/blog.php";
+const CAREER_API = "../assets/api/career.php";
+
+let editingBlogId = null;
+let editingCareerId = null;
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadBlogs();
+  loadCareers();
+  loadDashboard();
+});
+
+/* ================= BLOG FORM ================= */
+
+function submitBlog() {
+  const title = bt.value.trim();
+  const content = bc.value.trim();
+
+  if (!title || !content) {
+    alert("All blog fields required");
+    return;
+  }
+
+  const payload = {
+    action: editingBlogId ? "update" : "add",
+    id: editingBlogId,
+    title,
+    content
+  };
+
+  fetch(BLOG_API, {
+    method:"POST",
+    headers:{ "Content-Type":"application/json"},
+    body: JSON.stringify(payload)
+  }).then(() => {
+    resetBlogForm();
+    loadBlogs();
+    loadDashboard();
+  });
+}
+
+function editBlog(b) {
+  showView("blogs");
+  showBlogForm(true);
+
+  editingBlogId = b.id;
+  bt.value = b.title;
+  bc.value = b.content;
+
+  blogFormCard.scrollIntoView({behavior:"smooth"});
+}
+
+function resetBlogForm() {
+  editingBlogId = null;
+  bt.value = "";
+  bc.value = "";
+  blogFormBody.classList.add("hidden");
+}
+
+/* ================= BLOG LIST ================= */
+
+async function loadBlogs() {
+  const r = await fetch("../assets/data/blogs.json");
+  const data = await r.json();
+
+  blogList.innerHTML = data.map(b => {
+    const active = b.active !== false;
+    return `
+    <div class="row">
+      <div>
+        <b>${escapeHtml(b.title)}</b>
+        <small>${active ? "" : "(inactive)"}</small>
+      </div>
+      <button class="btn-warn" onclick="toggleBlog(${b.id})">
+        ${active ? "Deactivate" : "Activate"}
+      </button>
+      <button onclick='editBlog(${JSON.stringify(b)})'>Edit</button>
+      <button class="btn-danger" onclick="deleteBlog(${b.id})">Delete</button>
+    </div>`;
+  }).join("");
+}
+
+function deleteBlog(id) {
+  if (!confirm("Delete blog?")) return;
+  fetch(BLOG_API,{
+    method:"POST",
+    headers:{ "Content-Type":"application/json"},
+    body: JSON.stringify({ action:"delete", id })
+  }).then(loadBlogs);
+}
+
+function toggleBlog(id) {
+  fetch(BLOG_API,{
+    method:"POST",
+    headers:{ "Content-Type":"application/json"},
+    body: JSON.stringify({ action:"toggle", id })
+  }).then(loadBlogs);
+}
+
+/* ================= CAREER FORM ================= */
+
+function submitCareer() {
+  const role = cr.value.trim();
+  const location = cl.value.trim();
+  const type = ct.value.trim();
+  const experience = ce.value.trim();
+  const description = cd.value.trim();
+  const requirements = cReq.value.trim();
+
+  if (!role || !location || !type || !experience || !description || !requirements) {
+    alert("All career fields required");
+    return;
+  }
+
+  const payload = {
+    action: editingCareerId ? "update" : "add",
+    id: editingCareerId,
+    role,
+    location,
+    type,
+    experience,
+    description,
+    requirements: requirements.split("\n").filter(Boolean)
+  };
+
+  fetch(CAREER_API,{
+    method:"POST",
+    headers:{ "Content-Type":"application/json"},
+    body: JSON.stringify(payload)
+  }).then(() => {
+    resetCareerForm();
+    loadCareers();
+    loadDashboard();
+  });
+}
+
+function editCareer(c) {
+  showView("careers");
+  showCareerForm(true);
+
+  editingCareerId = c.id;
+
+  cr.value = c.role;
+  cl.value = c.location;
+  ct.value = c.type;
+  ce.value = c.experience || "";
+  cd.value = c.description || "";
+  cReq.value = (c.requirements || []).join("\n");
+
+  careerFormCard.scrollIntoView({behavior:"smooth"});
+}
+
+function resetCareerForm() {
+  editingCareerId = null;
+  cr.value = cl.value = ct.value = ce.value = cd.value = cReq.value = "";
+  careerFormBody.classList.add("hidden");
+}
+
+/* ================= CAREER LIST ================= */
+
+async function loadCareers() {
+  const r = await fetch("../assets/data/careers.json");
+  const data = await r.json();
+
+  careerList.innerHTML = data.map(c => {
+    const active = c.active !== false;
+    return `
+    <div class="row">
+      <div>
+        <b>${escapeHtml(c.role)}</b> — ${escapeHtml(c.location)}
+        <small>${active ? "" : "(inactive)"}</small>
+      </div>
+      <button class="btn-warn" onclick="toggleCareer(${c.id})">
+        ${active ? "Deactivate" : "Activate"}
+      </button>
+      <button onclick='editCareer(${JSON.stringify(c)})'>Edit</button>
+      <button class="btn-danger" onclick="deleteCareer(${c.id})">Delete</button>
+    </div>`;
+  }).join("");
+}
+
+function deleteCareer(id) {
+  if (!confirm("Delete career?")) return;
+  fetch(CAREER_API,{
+    method:"POST",
+    headers:{ "Content-Type":"application/json"},
+    body: JSON.stringify({ action:"delete", id })
+  }).then(loadCareers);
+}
+
+function toggleCareer(id) {
+  fetch(CAREER_API,{
+    method:"POST",
+    headers:{ "Content-Type":"application/json"},
+    body: JSON.stringify({ action:"toggle", id })
+  }).then(loadCareers);
+}
+
+/* ================= UTIL ================= */
+
+function logout(){
+  location.href="login.html";
+}
+
+function escapeHtml(s=""){
+  return s.replace(/[&<>"']/g,m=>(
+    {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]
+  ));
+}
+
+blogFormCard.innerHTML = `
+<h2 id="blogFormTitle">Add Blog</h2>
+
+<div id="blogFormBody" class="form-body hidden">
+  <input id="bt" placeholder="Title">
+  <textarea id="bc" placeholder="Content"></textarea>
+
+  <button class="btn-primary" onclick="submitBlog()">Save Blog</button>
+  <button class="btn-ghost" onclick="resetBlogForm()">Cancel</button>
+</div>
+`;
+
+careerFormCard.innerHTML = `
+<h2 id="careerFormTitle">Add Career</h2>
+
+<div id="careerFormBody" class="form-body hidden">
+
+  <input id="cr" placeholder="Role">
+  <input id="cl" placeholder="Location">
+  <input id="ct" placeholder="Type">
+  <input id="ce" placeholder="Experience">
+
+  <textarea id="cd" placeholder="Description"></textarea>
+  <textarea id="cReq" placeholder="Requirements (one per line)"></textarea>
+
+  <button class="btn-primary" onclick="submitCareer()">Save Career</button>
+  <button class="btn-ghost" onclick="resetCareerForm()">Cancel</button>
+
+</div>
+`;
+
+
+function showBlogForm(edit=false){
+  blogFormBody.classList.remove("hidden");
+  blogFormTitle.textContent = edit ? "Edit Blog" : "Add Blog";
+}
+
+function showCareerForm(edit=false){
+  careerFormBody.classList.remove("hidden");
+  careerFormTitle.textContent = edit ? "Edit Career" : "Add Career";
+}
+
+function showView(name) {
+  document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
+  document.getElementById("view-" + name).classList.remove("hidden");
+
+  if (name === "dashboard") loadDashboard();
+}
+
+async function loadDashboard() {
+  const blogs = await (await fetch("../assets/data/blogs.json")).json();
+  const careers = await (await fetch("../assets/data/careers.json")).json();
+
+  blogCount.textContent = blogs.length;
+  blogActive.textContent = blogs.filter(b => b.active !== false).length;
+
+  careerCount.textContent = careers.length;
+  careerActive.textContent = careers.filter(c => c.active !== false).length;
+
+  latestBlogs.innerHTML = blogs.slice(-3).reverse()
+    .map(b => `<div>${escapeHtml(b.title)}</div>`).join("");
+
+  latestCareers.innerHTML = careers.slice(-3).reverse()
+    .map(c => `<div>${escapeHtml(c.role)}</div>`).join("");
+}
+
+function scrollToBlogForm(){
+  showView("blogs");
+  showBlogForm(false);
+  blogFormCard.scrollIntoView({behavior:"smooth"});
+}
+
+function scrollToCareerForm(){
+  showView("careers");
+  showCareerForm(false);
+  careerFormCard.scrollIntoView({behavior:"smooth"});
+}

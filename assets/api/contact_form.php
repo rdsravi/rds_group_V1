@@ -1,8 +1,38 @@
 <?php
-require_once __DIR__ . '/../../api/bootstrap.php';
-if($_SERVER['REQUEST_METHOD']!=='POST') json_out(['status'=>'error','message'=>'Method not allowed'],405);
-$input=body_json();foreach(['name','email','message'] as $f)if(empty($input[$f]))json_out(['status'=>'error','message'=>'Please complete all required fields.'],422);
-$email=filter_var($input['email'],FILTER_VALIDATE_EMAIL);if(!$email)json_out(['status'=>'error','message'=>'Please enter a valid email address.'],422);
-$row=['id'=>bin2hex(random_bytes(8)),'name'=>safe_substr(trim($input['name']),0,160),'email'=>$email,'message'=>safe_substr(trim($input['message']),0,10000),'date'=>date('Y-m-d H:i:s'),'status'=>'new'];
-foreach(['contacts','cms/enquiries'] as $rel){$file=dirname(__DIR__).'/data/'.$rel.'.json';$rows=read_json_file($file,[]);$rows[]=$row;if(!write_json_file($file,$rows))json_out(['status'=>'error','message'=>'Unable to save your message. Please try again.'],500);}
-json_out(['status'=>'success','message'=>'Message received. Thank you.']);
+header('Content-Type: application/json');
+
+$file = __DIR__ . "/../data/contacts.json";
+
+// Create file if it doesn't exist
+if (!file_exists($file)) {
+    file_put_contents($file, json_encode([], JSON_PRETTY_PRINT));
+}
+
+// Read existing data
+$content = file_get_contents($file);
+$data = json_decode($content, true);
+if (!is_array($data)) $data = [];
+
+// Read JSON input
+$input = json_decode(file_get_contents("php://input"), true);
+
+if (!$input || empty($input['name']) || empty($input['email']) || empty($input['message'])) {
+    echo json_encode(["status" => "error", "message" => "Invalid data"]);
+    exit;
+}
+
+// Append enquiry
+$data[] = [
+    "id" => time(),
+    "name" => trim($input['name']),
+    "email" => trim($input['email']),
+    "message" => trim($input['message']),
+    "date" => date("Y-m-d H:i:s")
+];
+
+// 🔽 SAVE BACK TO JSON FILE
+file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT));
+
+// 🔽 RETURN SUCCESS
+echo json_encode(["status" => "success"]);
+exit;

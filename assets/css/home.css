@@ -16,7 +16,7 @@
     background:
       linear-gradient(transparent 100%, var(--border) 97%),
       linear-gradient(90deg, transparent 100%, var(--border) 97%),
-      linear-gradient(135deg, #101d2b, #087d9e);
+      url("../images/gif/ert_loop.gif");
     background-size: cover;
     background-position: center;
     background-repeat: repeat, repeat, no-repeat;

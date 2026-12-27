@@ -244,7 +244,11 @@ function loadHomeBlogs() {
   const box = document.getElementById("homeBlogs");
   if (!box) return setTimeout(loadHomeBlogs, 100);
 
-  fetch("/api/cms.php?collection=blogs").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => j.data)
+  fetch("assets/data/blogs.json")
+    .then(res => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
     .then(data => {
       if (!Array.isArray(data) || !data.length) {
         box.innerHTML = "<p>No blogs yet.</p>";
@@ -261,8 +265,8 @@ function loadHomeBlogs() {
         <article class="home-blog-card">
           <h3>${b.title}</h3>
           <small>${b.date}</small>
-          <p>${(b.excerpt||b.content||"").replace(/<[^>]*>/g," ").slice(0, 140)}...</p>
-          <a href="/blogs.html" class="home-blog-link">Read more →</a>
+          <p>${b.content.slice(0, 140)}...</p>
+          <a href="#/blogs" class="home-blog-link">Read more →</a>
         </article>
       `).join("");
     })

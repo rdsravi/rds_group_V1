@@ -105,23 +105,22 @@ function ContactPage() {
     btn.textContent = "Sending...";
     status.textContent = "";
   
-    fetch("/api/submit.php", {
+    fetch("assets/api/contact_form.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: "contact",
-          name: document.getElementById("cname").value,
-          email: document.getElementById("cemail").value,
-          message: document.getElementById("cmsg").value
+          name: cname.value,
+          email: cemail.value,
+          message: cmsg.value
         })
       })
         .then(r => r.json())
         .then(res => {
-          if (res.ok) {
+          if (res.status === "success") {
             status.textContent = "Message sent successfully!";
-            document.getElementById("cname").value = "";
-            document.getElementById("cemail").value = "";
-            document.getElementById("cmsg").value = "";
+            cname.value = "";
+            cemail.value = "";
+            cmsg.value = "";
           } else {
             status.textContent = res.message || "Failed to send.";
           }

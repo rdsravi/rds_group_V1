@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   text-align: center;
-  background: url("../images/gif/wave.webp") center / cover no-repeat;
+  background: url("../images/gif/wave.gif") center / cover no-repeat;
   overflow: hidden;
 }
 

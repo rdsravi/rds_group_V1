@@ -1,7 +1,100 @@
-function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
-function cleanArticleHTML(value){const t=document.createElement('template');t.innerHTML=String(value||'');t.content.querySelectorAll('script,iframe,object,embed,form,style,link,meta').forEach(n=>n.remove());t.content.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{if(/^on/i.test(a.name)||(/^(href|src)$/i.test(a.name)&&/^\s*javascript:/i.test(a.value)))n.removeAttribute(a.name);}));return t.innerHTML;}
-function BlogsPage(){const id=new URLSearchParams(location.search).get('id');setTimeout(()=>id?renderSingleBlog(id):loadBlogs(),150);return `<section class="blogs-page-hero"><div class="blogs-page-hero-inner"><h1 class="blogs-page-title">Our Blogs</h1><p class="blogs-page-subtitle">Insights, trends, and ideas from the world of technology & business.</p></div></section><section class="blogs-page-section"><div class="blogs-page-container"><div id="blogs" class="blogs-page-grid"><p class="blogs-page-loading">Loading blogs...</p></div></div></section>`;}
-async function getBlogs(){const r=await fetch('/api/cms.php?collection=blogs',{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('Could not load articles.');const j=await r.json();if(!j.ok||!Array.isArray(j.data))throw new Error(j.message||'Invalid blog response.');return j.data;}
-async function loadBlogs(){const box=document.getElementById('blogs');if(!box)return;try{const data=await getBlogs();if(!data.length){box.innerHTML='<p class="blogs-page-empty">No blogs yet.</p>';return;}data.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));box.innerHTML=data.map(b=>`<article class="blogs-page-card"><a class="blog-card-link" href="/blogs.html?id=${encodeURIComponent(b.id)}"><div class="blog-card-image">${b.image?`<img loading="lazy" src="${escapeHTML(b.image)}" alt="${escapeHTML(b.title)}">`:''}</div><h3 class="blogs-page-card-title">${escapeHTML(b.title)}</h3><small class="blogs-page-card-date">${escapeHTML(b.date)}</small><p class="blogs-page-card-excerpt">${escapeHTML((b.excerpt||b.content||'').replace(/<[^>]*>/g,' ').slice(0,180))}</p><span class="blogs-page-card-cta">Read More →</span></a></article>`).join('');}catch(err){box.innerHTML=`<p class="blogs-page-error">${escapeHTML(err.message)}</p>`;}}
-function openBlog(id){location.href=`/blogs.html?id=${encodeURIComponent(id)}`;}
-async function renderSingleBlog(id){const app=document.getElementById('app');if(!app)return;app.innerHTML='<main class="blog-view"><p class="blogs-page-loading">Loading article...</p></main>';try{const data=await getBlogs();const blog=data.find(b=>String(b.id)===String(id));if(!blog){app.innerHTML='<main class="blog-view"><p>Article not found.</p><a href="/blogs.html">Back to blogs</a></main>';return;}app.innerHTML=`<main class="blog-view"><section class="blog-view-hero"><div class="blog-view-inner"><a class="blog-view-back" href="/blogs.html">← Back to Blogs</a><h1 id="blogTitle">${escapeHTML(blog.title)}</h1><small id="blogDate">${escapeHTML(blog.date)}</small></div></section>${blog.image?`<div class="blog-featured-image"><img src="${escapeHTML(blog.image)}" alt="${escapeHTML(blog.title)}"></div>`:''}<section class="blog-view-content"><div class="blog-view-body">${cleanArticleHTML(blog.content||blog.excerpt||'')}</div></section></main>`;document.title=`${blog.title} | RDS Group`;}catch(err){app.innerHTML=`<main class="blog-view"><p>${escapeHTML(err.message)}</p><a href="/blogs.html">Back to blogs</a></main>`;}}
+function BlogsPage() {
+  setTimeout(loadBlogs, 150);
+
+  return `
+    <section class="blogs-page-hero">
+      <div class="blogs-page-hero-inner">
+        <h1 class="blogs-page-title">Our Blogs</h1>
+        <p class="blogs-page-subtitle">
+          Insights, trends, and ideas from the world of technology & business.
+        </p>
+      </div>
+    </section>
+
+    <section class="blogs-page-section">
+      <div class="blogs-page-container">
+        <div id="blogs" class="blogs-page-grid">
+          <p class="blogs-page-loading">Loading blogs...</p>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function loadBlogs() {
+  const box = document.getElementById("blogs");
+  if (!box) return setTimeout(loadBlogs, 100);
+
+  fetch("assets/data/blogs.json")
+    .then(res => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(data => {
+      if (!Array.isArray(data) || !data.length) {
+        box.innerHTML = `<p class="blogs-page-empty">No blogs yet.</p>`;
+        return;
+      }
+
+      data.sort((a, b) => b.id - a.id);
+
+      box.innerHTML = data.map(b => `
+        <article class="blogs-page-card" onclick="openBlog(${b.id})">
+          <h3 class="blogs-page-card-title">${b.title}</h3>
+          <small class="blogs-page-card-date">${b.date}</small>
+          <p class="blogs-page-card-excerpt">
+            ${b.content.slice(0, 180)}...
+          </p>
+          <span class="blogs-page-card-cta">Read More →</span>
+        </article>
+      `).join("");
+    })
+    .catch(err => {
+      console.error("Blog load error:", err);
+      box.innerHTML = `<p class="blogs-page-error">Failed to load blogs.</p>`;
+    });
+}
+
+function openBlog(id) {
+  history.pushState({}, "", `/blog.html?id=${id}`);
+  renderSingleBlog(id);
+}
+
+
+
+
+
+function renderSingleBlog(id) {
+  const app = document.getElementById("app");
+
+  app.innerHTML = `
+    ${Header()}
+    <main class="blog-view">
+      <section class="blog-view-hero">
+        <div class="blog-view-inner">
+          <span class="blog-view-back" onclick="history.back()">← Back to Blogs</span>
+          <h1 id="blogTitle">Loading...</h1>
+          <small id="blogDate"></small>
+        </div>
+      </section>
+
+      <section class="blog-view-content" id="blogContent"></section>
+    </main>
+    ${Footer()}
+  `;
+
+  fetch("assets/data/blogs.json")
+    .then(r => r.json())
+    .then(data => {
+      const blog = data.find(b => b.id == id);
+      if (!blog) return;
+
+      document.getElementById("blogTitle").textContent = blog.title;
+      document.getElementById("blogDate").textContent = blog.date;
+      document.getElementById("blogContent").innerHTML = `
+        <div class="blog-view-body">
+          ${blog.content}
+        </div>
+      `;
+    });
+}

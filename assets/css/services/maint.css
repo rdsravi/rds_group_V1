@@ -18,7 +18,7 @@
   background:
   linear-gradient(transparent 100%, var(--border) 97%),
   linear-gradient(90deg, transparent 100%, var(--border) 97%),
-   url("/assets/images/gif/wave.webp") center/cover no-repeat fixed;
+   url("/assets/images/gif/wave.gif") center/cover no-repeat fixed;
   opacity: 0.2;
   z-index: 0;
 }
@@ -540,7 +540,7 @@
   padding: 140px 20px;
   text-align: center;
   background:
-  url("/assets/images/gif/world_earth.webp")
+  url("/assets/images/gif/world_earth.gif")
   center / cover no-repeat fixed;
   color: #fff;
   overflow: hidden;

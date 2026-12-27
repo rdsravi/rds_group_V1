@@ -51,7 +51,7 @@ GLOBAL
     background:
     linear-gradient(transparent 100%, var(--border) 97%),
     linear-gradient(90deg, transparent 100%, var(--border) 97%),
-     linear-gradient(135deg, #101d2b, #087d9e) center/cover no-repeat fixed;
+     url("/assets/images/gif/ert_loop.gif") center/cover no-repeat fixed;
     opacity: 0.2;
     z-index: 0;
     
@@ -113,7 +113,7 @@ transition:.35s;
   background:
   linear-gradient(transparent 100%, var(--border) 97%),
   linear-gradient(90deg, transparent 100%, var(--border) 97%),
-   linear-gradient(135deg, #101d2b, #087d9e) center/cover no-repeat fixed;
+   url("/assets/images/gif/ert_loop.gif") center/cover no-repeat fixed;
   opacity: 0.2;
   z-index: 0;
 
@@ -362,7 +362,7 @@ border-radius:10px;
     border-radius:26px;
     
     background:
-    linear-gradient(135deg, #101d2b, #087d9e) center/cover no-repeat fixed;
+    url("../images/gif/ert_loop.gif") center/cover no-repeat fixed;
     
     border:1px solid var(--border);
     

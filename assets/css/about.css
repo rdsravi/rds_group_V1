@@ -8,7 +8,7 @@
   text-align: center;
   overflow: hidden;
 
-  background: url("../images/gif/wave.webp") center / cover no-repeat;
+  background: url("../images/gif/wave.gif") center / cover no-repeat;
 }
 
 /* softer overlay so GIF stays visible */
@@ -582,7 +582,7 @@
   place-items: center;
   text-align: center;
   overflow: hidden;
-  background: url("../images/gif/world_earth.webp") center / cover no-repeat;
+  background: url("../images/gif/world_earth.gif") center / cover no-repeat;
   background-attachment: fixed;
 }
 

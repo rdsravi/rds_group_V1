@@ -24,7 +24,7 @@ function Header() {
       <div class="brand">
         <button class="menu-toggle" onclick="toggleMobileNav()">☰</button>
         <a href="/index.html" class="brand-link">
-          <img src="/assets/images/logo.webp" class="logo-img" />
+          <img src="/assets/images/logo.png" class="logo-img" />
         </a>
         <span class="logo-text">RDS Group</span>
       </div>
@@ -93,7 +93,7 @@ function Header() {
 
     <div class="header-actions">
       <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
-      <a href="/admin/login.php" class="admin-link">Admin</a>
+      <a href="/admin/login.html" class="admin-link">Admin</a>
     </div>
 
   </nav>
@@ -114,7 +114,9 @@ function Header() {
               src="/${s.lottie}"
               background="transparent"
               speed="1"
-              class="mega-lottie desktop-only" loading="lazy">
+              loop
+              autoplay
+              class="mega-lottie desktop-only">
             </lottie-player>
 
             <span class="mega-text">${s.name}</span>
@@ -140,7 +142,9 @@ function Header() {
               src="/${s.lottie}"
               background="transparent"
               speed="1"
-              class="mega-lottie desktop-only" loading="lazy">
+              loop
+              autoplay
+              class="mega-lottie desktop-only">
             </lottie-player>
 
             <span class="mega-text">${s.name}</span>
@@ -164,7 +168,7 @@ function Footer() {
 
       <div class="footer-brand">
         <div class="footer-logo">
-          <img src="/assets/images/logo.webp" alt="RDS Group" />
+          <img src="/assets/images/logo.png" alt="RDS Group" />
           <span>RDS Group</span>
         </div>
 
@@ -181,7 +185,7 @@ function Footer() {
           <a href="/blogs.html">Blogs</a>
           <a href="#">Case Studies</a>
           <a href="#">Guides</a>
-          <a href="/admin/login.php">Admin</a>
+          <a href="/admin/login.html">Admin</a>
           <a href="/contact.html">Support</a>
         </div>
 

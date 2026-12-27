@@ -16,7 +16,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../images/gif/internet_streaming.webp") center / cover no-repeat;
+  background: url("../images/gif/internet_streaming.gif") center / cover no-repeat;
   opacity: 0.45;                 /* keep it subtle */
   filter: blur(1px) saturate(0.9);
   z-index: -1;
@@ -656,7 +656,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: url("../images/gif/internet_streaming.webp") center / cover no-repeat;
+    background: url("../images/gif/internet_streaming.gif") center / cover no-repeat;
     opacity: 0.25;
     filter: blur(1px) saturate(0.9);
     z-index: 0;

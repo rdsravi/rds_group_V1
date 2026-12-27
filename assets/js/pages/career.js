@@ -1,6 +1,5 @@
 function CareerPage() {
-  const jobId = new URLSearchParams(location.search).get("id");
-  setTimeout(() => jobId ? renderJob(jobId) : loadJobs(), 120);
+  setTimeout(loadJobs, 120);
 
   return `
     <section class="career-hero-pro">
@@ -26,7 +25,8 @@ function loadJobs() {
   const box = document.getElementById("jobs");
   if (!box) return setTimeout(loadJobs, 100);
 
-  fetch("/api/cms.php?collection=careers").then(r => r.json()).then(j => j.data)
+  fetch("/assets/data/careers.json")
+    .then(res => res.json())
     .then(data => {
       if (!Array.isArray(data) || !data.length) {
         box.innerHTML = "<p>No openings right now.</p>";
@@ -34,10 +34,10 @@ function loadJobs() {
       }
 
       box.innerHTML = data.map(j => `
-        <article class="career-card-pro" data-id="${escapeHTML(j.id)}">
-          <h3>${escapeHTML(j.role)}</h3>
-          <p class="career-card-location">${escapeHTML(j.location)}</p>
-          <span class="career-card-type">${escapeHTML(j.type)}</span>
+        <article class="career-card-pro" data-id="${j.id}">
+          <h3>${j.role}</h3>
+          <p class="career-card-location">${j.location}</p>
+          <span class="career-card-type">${j.type}</span>
           <span class="career-card-cta">View Details →</span>
         </article>
       `).join("");
@@ -55,17 +55,19 @@ function loadJobs() {
 }
 
 function openJob(id) {
-  history.pushState({}, "", `/career.html?id=${encodeURIComponent(id)}`);
+  history.pushState({}, "", `/career/${id}`);
   renderJob(id);
 }
 
 function renderJob(id) {
-  fetch("/api/cms.php?collection=careers").then(r => r.json()).then(j => j.data)
+  fetch("/assets/data/careers.json")
+    .then(res => res.json())
     .then(data => {
       const job = data.find(j => String(j.id) === String(id));
       if (!job) return;
 
       document.getElementById("app").innerHTML = `
+        ${Header()}
         <main class="career-view-pro">
 
           <section class="career-view-hero-pro">
@@ -88,31 +90,35 @@ function renderJob(id) {
               ${job.requirements ? `
                 <h3>Requirements</h3>
                 <ul class="career-req-pro">
-                  ${(Array.isArray(job.requirements)?job.requirements:String(job.requirements).split("\n")).map(r => `<li>${escapeHTML(r)}</li>`).join("")}
+                  ${job.requirements.map(r => `<li>${r}</li>`).join("")}
                 </ul>
               ` : ""}
             </div>
 
             <aside class="career-apply-pro">
               <h3>Apply Now</h3>
-              <form class="career-apply-form" onsubmit="submitJobApplication(event, '${String(job.role||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">
+              <form class="career-apply-form" onsubmit="submitJobApplication(event, '${job.role}')">
                 <input type="text" name="name" placeholder="Full Name" required />
                 <input type="email" name="email" placeholder="Email Address" required />
                 <input type="tel" name="phone" placeholder="Phone Number" required />
-                
+                <input type="file" name="resume" required />
                 <textarea name="message" rows="4" placeholder="Why should we hire you?"></textarea>
-                <button type="submit">Submit Application</button><p class="application-status" role="status"></p>
+                <button type="submit">Submit Application</button>
               </form>
             </aside>
 
           </section>
         </main>
+        ${Footer()}
       `;
     });
 }
 
-async function submitJobApplication(e, role) {
-  e.preventDefault(); const form=e.currentTarget; const fd=new FormData(form); const payload={type:"career",name:fd.get("name"),email:fd.get("email"),phone:fd.get("phone"),role,message:fd.get("message")||""}; const status=form.querySelector(".application-status"); if(status)status.textContent="Submitting..."; try{const r=await fetch("/api/submit.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.message||"Submission failed");if(status)status.textContent=j.message;form.reset();}catch(err){if(status)status.textContent=err.message;}}
+function submitJobApplication(e, role) {
+  e.preventDefault();
+  alert(`Application submitted for: ${role}`);
+  e.target.reset();
+}
 
 function getCurrentPage() {
   const path = location.pathname;

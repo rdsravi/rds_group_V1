@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   text-align: center;
-  background: url("../images/gif/wave.webp") center / cover no-repeat;
+  background: url("../images/gif/wave.gif") center / cover no-repeat;
   overflow: hidden;
 }
 
@@ -94,7 +94,7 @@
 /* Hero */
 .blog-view-hero {
   padding: clamp(90px, 12vw, 140px) 20px 60px;
-  background: url("../images/gif/wave.webp") center / cover no-repeat;
+  background: url("../images/gif/wave.gif") center / cover no-repeat;
   color: var(--accent-contrast);
 }
 

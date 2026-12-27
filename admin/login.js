@@ -1,1 +1,55 @@
-document.getElementById('loginForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),msg=document.getElementById('msg');msg.textContent='Signing in…';try{const r=await fetch('/api/auth.php?action=login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:f.get('username'),password:f.get('password')})});const j=await r.json();if(!j.ok)throw new Error(j.message||'Login failed');location.href='/admin/index.php';}catch(err){msg.textContent=err.message;}});
+const form = document.getElementById("loginForm");
+const btn = document.getElementById("loginBtn");
+const errBox = document.getElementById("loginError");
+
+form.addEventListener("submit", login);
+
+function setLoading(state) {
+  btn.classList.toggle("loading", state);
+  btn.textContent = state ? "Signing in..." : "Login";
+}
+
+async function login(e) {
+  e.preventDefault();
+  errBox.textContent = "";
+
+  const u = document.getElementById("u").value.trim();
+  const p = document.getElementById("p").value.trim();
+
+  if (!u || !p) {
+    errBox.textContent = "Please fill all fields";
+    return;
+  }
+
+  try {
+    setLoading(true);
+
+    const r = await fetch("dashboard.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ u, p })
+    });
+
+    const text = await r.text();
+    console.log("Login raw:", text);
+
+    let res;
+    try {
+      res = JSON.parse(text);
+    } catch {
+      throw new Error("Invalid server response");
+    }
+
+    if (res.status === "ok") {
+      location.href = "index.html";
+    } else {
+      errBox.textContent = "Invalid username or password";
+    }
+
+  } catch (e) {
+    console.error(e);
+    errBox.textContent = "Server error. Try again.";
+  } finally {
+    setLoading(false);
+  }
+}
