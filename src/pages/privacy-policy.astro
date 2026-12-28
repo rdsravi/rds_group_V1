@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../content/settings/site.json';
+---
+
+<BaseLayout title={`Privacy Policy — ${site.name}`} description={`How ${site.name} collects, protects, and uses contact, career, and analytics data.`}>
+  <section class="py-16">
+    <div class="container-rds max-w-3xl blog-prose">
+      <h1>Privacy Policy</h1>
+      <p><strong>Last updated:</strong> December 28, 2026</p>
+      <p>{site.name} respects your privacy. This policy explains what information we collect when you visit {site.domain} or submit a form.</p>
+      <h2>Information We Collect</h2>
+      <ul>
+        <li><strong>Contact Forms:</strong> Name, email, phone number, selected service, and project message.</li>
+        <li><strong>Career Applications:</strong> Contact details and uploaded resume files (stored privately in Cloudflare R2).</li>
+        <li><strong>Newsletter:</strong> Your email address for growth insights (unsubscribe anytime).</li>
+        <li><strong>Privacy-First Analytics:</strong> Aggregated traffic metrics via Cloudflare Web Analytics without cross-site tracking cookies.</li>
+      </ul>
+      <h2>How We Use Your Data</h2>
+      <p>We use submitted data solely to respond to inquiries, review job applications, deliver requested emails, and improve site performance. We never sell or rent your personal information.</p>
+      <h2>Contact Us</h2>
+      <p>For data deletion or privacy requests, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

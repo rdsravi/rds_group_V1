@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadCta from '../../components/LeadCta.astro';
+
+const jobs = (await getCollection('careers'))
+  .filter((j) => j.data.active)
+  .sort((a, b) => b.data.postedDate.valueOf() - a.data.postedDate.valueOf());
+---
+
+<BaseLayout
+  title="Careers at RDS Group — Join Our Tech & Growth Team in Lucknow"
+  description="Explore open positions at RDS Group in Flutter development, sales, operations, and digital growth. Build products that matter."
+>
+  <section class="hero-dark py-20">
+    <img src="/media/wave.webp" alt="" aria-hidden="true" class="hero-media-bg !opacity-25" />
+    <div class="hero-scrim"></div>
+    <div class="container-rds relative z-10 max-w-3xl">
+      <nav class="text-sm text-slate-200 mb-3"><a href="/" class="text-slate-200 no-underline">Home</a> › Careers</nav>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">Careers at RDS Group</h1>
+      <p class="text-lg text-slate-200">Join builders, designers, and strategists shipping fast digital products from Lucknow &amp; remote.</p>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container-rds">
+      {jobs.length === 0 ? (
+        <div class="card-rds p-10 text-center">
+          <h2 class="text-2xl font-bold mb-2">No Open Roles Right Now</h2>
+          <p style="color: var(--muted);">Send your resume via our contact page — we always love meeting strong builders.</p>
+        </div>
+      ) : (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {jobs.map((j) => (
+            <article class="card-rds p-6 flex flex-col">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <span class="badge-rds">{j.data.type}</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--surface); color: var(--text-secondary);">
+                  {j.data.experience}
+                </span>
+              </div>
+              <h2 class="text-xl font-bold mb-1">{j.data.role}</h2>
+              <p class="text-sm font-medium mb-3" style="color: var(--accent);">📍 {j.data.location}</p>
+              <p class="text-sm mb-5 flex-1" style="color: var(--muted);">{j.data.summary}</p>
+              <a href={`/careers/${j.id}/`} class="btn-outline-rds !py-2.5 text-sm mt-auto">
+                View Details &amp; Apply →
+              </a>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <div class="container-rds pb-8"><LeadCta headline="Hiring or Looking to Partner?" subtext="Reach out to our leadership team anytime." /></div>
+</BaseLayout>

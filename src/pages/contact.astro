@@ -1,0 +1,167 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LottiePlayer from '../components/LottiePlayer.astro';
+import site from '../content/settings/site.json';
+
+const services = (await getCollection('services'))
+  .filter((s) => s.data.active)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Contact RDS Group — Start Your Web, App, Software or SEO Project"
+  description="Book a free 20-minute strategy call with RDS Group in Lucknow. Fast response within 24 hours on email, phone, and WhatsApp."
+>
+  <section class="hero-dark py-20">
+    <img src="/media/internet_streaming.webp" alt="" aria-hidden="true" class="hero-media-bg !opacity-25" />
+    <div class="hero-scrim"></div>
+    <div class="container-rds relative z-10 max-w-3xl">
+      <nav class="text-sm text-slate-200 mb-3"><a href="/" class="text-slate-200 no-underline">Home</a> › Contact</nav>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">Let’s Build Together</h1>
+      <p class="text-lg text-slate-200">Tell us about your project — get a clear estimate, timeline, and honest advice within 24 hours.</p>
+    </div>
+  </section>
+
+  <!-- Info Cards -->
+  <section class="py-10 -mt-10 relative z-20">
+    <div class="container-rds grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="card-rds p-6 text-center">
+        <div class="text-2xl mb-2" aria-hidden="true">📧</div>
+        <h2 class="text-base font-bold mb-1">Email Us</h2>
+        <a href={`mailto:${site.email}`} class="text-sm font-semibold">{site.email}</a>
+      </div>
+      <div class="card-rds p-6 text-center">
+        <div class="text-2xl mb-2" aria-hidden="true">📞</div>
+        <h2 class="text-base font-bold mb-1">Call / WhatsApp</h2>
+        <a href={`tel:${site.phoneHref}`} class="text-sm font-semibold">{site.phone}</a>
+      </div>
+      <div class="card-rds p-6 text-center">
+        <div class="text-2xl mb-2" aria-hidden="true">📍</div>
+        <h2 class="text-base font-bold mb-1">Office Location</h2>
+        <p class="text-sm m-0" style="color: var(--muted);">
+          {site.address.street}, {site.address.city}, {site.address.state}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form + Lottie -->
+  <section class="py-14">
+    <div class="container-rds grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5 space-y-6">
+        <span class="badge-rds">Free Initial Consultation</span>
+        <h2 class="text-3xl font-extrabold">Start a Conversation</h2>
+        <p style="color: var(--muted);">
+          Whether you need a high-speed website, Flutter app, custom ERP/CRM, or SEO content strategy — we reply within 24 hours with next steps.
+        </p>
+        <ul class="space-y-2.5 list-none p-0 text-[15px] font-medium" style="color: var(--text-secondary);">
+          <li>✓ Free 20-minute architecture &amp; growth call</li>
+          <li>✓ Transparent milestone pricing</li>
+          <li>✓ NDA-friendly confidential discussions</li>
+          <li>✓ Response within 24 hours</li>
+        </ul>
+        <LottiePlayer src="/animations/live-chatbot.json" label="Contact support animation" class="w-48 h-48 mx-auto lg:mx-0" />
+      </div>
+
+      <div class="lg:col-span-7 card-rds p-6 sm:p-8">
+        <form id="contactForm" class="space-y-4">
+          <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cName" class="block text-sm font-semibold mb-1.5">Your Name *</label>
+              <input id="cName" name="name" type="text" required class="input-rds" placeholder="Rahul Sharma" />
+            </div>
+            <div>
+              <label for="cEmail" class="block text-sm font-semibold mb-1.5">Email Address *</label>
+              <input id="cEmail" name="email" type="email" required class="input-rds" placeholder="rahul@company.com" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cPhone" class="block text-sm font-semibold mb-1.5">Phone / WhatsApp</label>
+              <input id="cPhone" name="phone" type="tel" class="input-rds" placeholder="+91 98765 43210" />
+            </div>
+            <div>
+              <label for="cService" class="block text-sm font-semibold mb-1.5">Service Needed</label>
+              <select id="cService" name="service" class="input-rds">
+                <option value="">Select a service...</option>
+                {services.map((s) => (
+                  <option value={s.id}>{s.data.title}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="cMessage" class="block text-sm font-semibold mb-1.5">Project Details *</label>
+            <textarea id="cMessage" name="message" rows="5" required class="input-rds" placeholder="Tell us what you want to build, your goals, and preferred timeline..."></textarea>
+          </div>
+
+          <button type="submit" id="contactBtn" class="btn-primary-rds w-full !py-3.5 text-base">
+            Send Message →
+          </button>
+          <p id="contactStatus" class="text-sm font-semibold min-h-[1.25rem]" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      // Preselect service from ?service=slug query string
+      var params = new URLSearchParams(location.search);
+      var pre = params.get('service');
+      var sel = document.getElementById('cService');
+      if (pre && sel) sel.value = pre;
+
+      var form = document.getElementById('contactForm');
+      var btn = document.getElementById('contactBtn');
+      var status = document.getElementById('contactStatus');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var data = {
+          name: form.name.value.trim(),
+          email: form.email.value.trim(),
+          phone: form.phone.value.trim(),
+          service: form.service.value,
+          message: form.message.value.trim(),
+          website: form.website.value,
+          source_page: location.pathname + location.search,
+        };
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        status.textContent = '';
+
+        fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res.status === 'ok') {
+              status.textContent = res.message || 'Message sent successfully!';
+              status.style.color = 'var(--success)';
+              form.reset();
+            } else {
+              status.textContent = res.message || 'Failed to send. Please check fields.';
+              status.style.color = 'var(--danger)';
+            }
+          })
+          .catch(function () {
+            status.textContent = 'Unable to connect right now. Please message us on WhatsApp.';
+            status.style.color = 'var(--danger)';
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.textContent = 'Send Message →';
+          });
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LottiePlayer from '../../components/LottiePlayer.astro';
+import LeadCta from '../../components/LeadCta.astro';
+
+const cases = (await getCollection('caseStudies')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Case Studies & Client Results — RDS Group"
+  description="Real outcomes delivered by RDS Group across logistics, education, trading, and SaaS — faster websites, Flutter apps, and custom CRM/ERP automation."
+>
+  <section class="hero-dark py-20">
+    <img src="/media/tech_bg.webp" alt="" aria-hidden="true" class="hero-media-bg !opacity-25" />
+    <div class="hero-scrim"></div>
+    <div class="container-rds relative z-10 max-w-3xl">
+      <nav class="text-sm text-slate-200 mb-3"><a href="/" class="text-slate-200 no-underline">Home</a> › Case Studies</nav>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">Client Work &amp; Case Studies</h1>
+      <p class="text-lg text-slate-200">How we turn slow processes and outdated websites into measurable growth engines.</p>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container-rds grid grid-cols-1 md:grid-cols-3 gap-6">
+      {cases.map((cs) => (
+        <article class="card-rds p-6 flex flex-col">
+          <LottiePlayer src={cs.data.lottie} label={`${cs.data.client} project animation`} class="w-24 h-24 mb-4" />
+          <span class="text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--accent);">
+            {cs.data.industry}
+          </span>
+          <h2 class="text-xl font-bold mb-1">{cs.data.client}</h2>
+          <p class="text-sm font-semibold mb-3" style="color: var(--text-secondary);">{cs.data.title}</p>
+          <p class="text-sm mb-4 flex-1" style="color: var(--muted);">{cs.data.summary}</p>
+          <ul class="space-y-1.5 text-sm font-semibold mb-5 list-none p-0" style="color: var(--text);">
+            {cs.data.metrics.map((m) => (<li>📈 {m}</li>))}
+          </ul>
+          <a href={`/case-studies/${cs.id}/`} class="btn-outline-rds !py-2.5 text-sm mt-auto">Read Full Story →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="container-rds pb-8"><LeadCta /></div>
+</BaseLayout>

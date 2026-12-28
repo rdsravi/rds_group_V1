@@ -1,0 +1,81 @@
+{
+  "name": "RDS Group",
+  "legalName": "RDS Group",
+  "tagline": "IT & Digital Services Company",
+  "description": "RDS Group builds high-performance websites, mobile apps, custom software (ERP/CRM), AI automation, UI/UX design, and digital growth systems for startups and enterprises.",
+  "domain": "https://rdsgrouporg.com",
+  "email": "contact@rdsgrouporg.com",
+  "phone": "+91 7376200473",
+  "phoneHref": "+917376200473",
+  "whatsapp": "917376200473",
+  "address": {
+    "street": "Gomti Nagar",
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "countryCode": "IN",
+    "postalCode": "226010"
+  },
+  "socials": {
+    "linkedin": "https://www.linkedin.com/company/rdsgroup/",
+    "twitter": "https://x.com/rds_group/",
+    "facebook": "https://www.facebook.com/rdsgroup.tech/",
+    "instagram": "https://www.instagram.com/rdsgroup.tech/"
+  },
+  "heroSlides": [
+    {
+      "title": "RDS Group",
+      "tag": "IT & Digital Services Company — Web, App, AI & Growth"
+    },
+    {
+      "title": "Build Smarter",
+      "tag": "Custom Software, ERP & CRM for Growing Brands"
+    },
+    {
+      "title": "Go Digital",
+      "tag": "High-Converting Websites, Mobile Apps & SEO Systems"
+    }
+  ],
+  "stats": [
+    { "icon": "🚀", "value": "50+", "label": "Projects Delivered" },
+    { "icon": "🤝", "value": "20+", "label": "Happy Clients" },
+    { "icon": "🏆", "value": "5+", "label": "Years Experience" },
+    { "icon": "🌐", "value": "10+", "label": "Industries Served" }
+  ],
+  "clients": [
+    { "name": "HGF", "file": "/images/clients/hgf.webp" },
+    { "name": "Client Partner 2", "file": "/images/clients/c2.webp" },
+    { "name": "Client Partner 3", "file": "/images/clients/c3.webp" },
+    { "name": "Client Partner 4", "file": "/images/clients/c4.webp" },
+    { "name": "Client Partner 5", "file": "/images/clients/c5.webp" },
+    { "name": "NewWay", "file": "/images/clients/newway.webp" },
+    { "name": "Aarambh", "file": "/images/clients/aarambh.webp" },
+    { "name": "Client Partner 1", "file": "/images/clients/c1.webp" },
+    { "name": "Client Partner 11", "file": "/images/clients/c11.webp" },
+    { "name": "Client Partner 12", "file": "/images/clients/c12.webp" },
+    { "name": "Client Partner 6", "file": "/images/clients/c6.webp" },
+    { "name": "Client Partner 7", "file": "/images/clients/c7.webp" },
+    { "name": "Client Partner 8", "file": "/images/clients/c8.webp" },
+    { "name": "Client Partner 9", "file": "/images/clients/c9.webp" },
+    { "name": "Enterprise Partner", "file": "/images/clients/enterprise.webp" },
+    { "name": "Client Partner 10", "file": "/images/clients/c10.webp" },
+    { "name": "Client Partner 13", "file": "/images/clients/c13.webp" }
+  ],
+  "testimonials": [
+    {
+      "name": "Amit Verma",
+      "role": "Founder, NewWay Logistics",
+      "quote": "RDS Group rebuilt our entire booking platform and mobile app ahead of schedule. Our online inquiries doubled within 60 days."
+    },
+    {
+      "name": "Priya Sharma",
+      "role": "Director, Aarambh Education",
+      "quote": "Clean communication, transparent milestones, and zero guesswork. Their team delivered a fast, SEO-ready portal that parents actually love using."
+    },
+    {
+      "name": "Rohit Gupta",
+      "role": "Operations Head, HGF Enterprises",
+      "quote": "Replacing our spreadsheets with RDS Group's custom CRM & billing automation saved our team over 15 hours every week."
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LottiePlayer from '../components/LottiePlayer.astro';
+import LeadCta from '../components/LeadCta.astro';
+import site from '../content/settings/site.json';
+
+const allServices = (await getCollection('services'))
+  .filter((s) => s.data.active)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const featuredServices = allServices.slice(0, 6);
+
+const allBlogs = (await getCollection('blogs'))
+  .filter((b) => !b.data.draft)
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+  .slice(0, 3);
+
+const caseStudies = (await getCollection('caseStudies')).sort((a, b) => a.data.order - b.data.order);
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  image: `${site.domain}/images/brand/logo-512.webp`,
+  url: site.domain,
+  telephone: site.phone,
+  email: site.email,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.countryCode,
+  },
+};
+---
+
+<BaseLayout
+  title={`${site.name} — Web, Mobile App, Custom Software & SEO Company`}
+  description={site.description}
+  schemas={[localBusinessSchema]}
+>
+  <!-- HERO (Preserved rotate.webp background + dev.json Lottie + sliding headline) -->
+  <section class="hero-dark min-h-[calc(100vh-72px)] flex items-center py-16 lg:py-20">
+    <img
+      src="/media/rotate.webp"
+      alt=""
+      aria-hidden="true"
+      fetchpriority="high"
+      class="hero-media-bg !opacity-20"
+    />
+    <div class="hero-scrim"></div>
+
+    <div class="container-rds relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-white border border-white/25">
+          🚀 Trusted by 20+ Growing Brands
+        </span>
+
+        <div class="min-h-[130px] sm:min-h-[160px] flex flex-col justify-center">
+          <h1
+            id="homeHeroTitle"
+            class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.08] m-0"
+          >
+            {site.heroSlides[0].title}
+          </h1>
+          <p
+            id="homeHeroTag"
+            class="text-lg sm:text-xl text-slate-200 mt-4 max-w-xl leading-relaxed"
+          >
+            {site.heroSlides[0].tag}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3.5 pt-2">
+          <a href="/contact/" class="btn-primary-rds !py-3.5 !px-6 text-base" data-track="hero_cta_click">
+            Start Your Project →
+          </a>
+          <a
+            href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi RDS Group, I'd like a free project consultation.")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-base no-underline border border-white/30 bg-white/10 text-white hover:bg-white/20 transition-colors"
+          >
+            Talk on WhatsApp
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/15">
+          {site.stats.map((st) => (
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white">{st.value}</div>
+              <div class="text-xs sm:text-sm text-slate-200 mt-0.5">{st.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex justify-center">
+        <LottiePlayer
+          src="/animations/dev.json"
+          eager={true}
+          label="Software and web engineering animation"
+          class="w-full max-w-[440px] aspect-square"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE ARE -->
+  <section class="py-20 lg:py-24" style="background: var(--bg);">
+    <div class="container-rds grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-5 reveal">
+        <span class="badge-rds">Who We Are</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">
+          Technology Built for Real Revenue &amp; Scale
+        </h2>
+        <p class="text-lg leading-relaxed" style="color: var(--text-secondary);">
+          At RDS Group, we blend product strategy, accessible UI/UX design, and fast cloud engineering to build digital assets that actually win customers.
+        </p>
+        <p style="color: var(--muted);">
+          From early-stage startups launching an MVP to growing businesses replacing Excel with custom ERP/CRM and compounding SEO traffic — we partner with you from idea to scale.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          {[
+            '⚡ Agile & predictable delivery',
+            '🧠 Product & ROI-first mindset',
+            '🔐 Secure, edge-hosted systems',
+            '🌍 Local Lucknow & global ready',
+          ].map((pt) => (
+            <div class="px-4 py-3 rounded-xl border text-sm font-semibold" style="background: var(--surface); border-color: var(--border-subtle); color: var(--text);">
+              {pt}
+            </div>
+          ))}
+        </div>
+        <div class="pt-2">
+          <a href="/about/" class="btn-outline-rds">More About RDS Group →</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 flex justify-center reveal">
+        <LottiePlayer
+          src="/animations/advisor.json"
+          label="Business technology advisor animation"
+          class="w-full max-w-[420px] aspect-square"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="py-20 border-y" style="background: var(--bg-subtle); border-color: var(--border-subtle);">
+    <div class="container-rds">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="badge-rds mb-3">Our Core Services</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">End-to-End Digital Solutions</h2>
+        <p class="text-base sm:text-lg" style="color: var(--muted);">
+          Every service links directly to a specialized team, transparent process, and measurable outcome.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {featuredServices.map((s) => (
+          <article class="card-rds p-6 flex flex-col reveal">
+            <LottiePlayer
+              src={s.data.lottie}
+              label={`${s.data.title} animation`}
+              class="w-28 h-28 mb-4"
+            />
+            <h3 class="text-xl font-bold mb-2">{s.data.title}</h3>
+            <p class="text-sm leading-relaxed mb-4 flex-1" style="color: var(--muted);">
+              {s.data.description}
+            </p>
+            <ul class="space-y-1.5 text-sm mb-5 list-none p-0" style="color: var(--text-secondary);">
+              {s.data.highlights.slice(0, 3).map((h) => (
+                <li class="flex items-start gap-2">
+                  <span style="color: var(--accent);">✓</span>
+                  <span>{h.title}</span>
+                </li>
+              ))}
+            </ul>
+            <a href={`/services/${s.id}/`} class="font-semibold text-sm no-underline inline-flex items-center gap-1 mt-auto">
+              Explore {s.data.title} →
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/services/" class="btn-outline-rds">View All 11 Services →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES PREVIEW -->
+  <section class="py-20" style="background: var(--bg);">
+    <div class="container-rds">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <span class="badge-rds mb-3">Proven Results</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold m-0">Featured Client Work</h2>
+        </div>
+        <a href="/case-studies/" class="btn-outline-rds self-start">View All Case Studies →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {caseStudies.map((cs) => (
+          <article class="card-rds p-6 flex flex-col reveal">
+            <span class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--accent);">
+              {cs.data.industry} · {cs.data.service}
+            </span>
+            <h3 class="text-xl font-bold mb-2">{cs.data.client}</h3>
+            <p class="text-sm mb-4" style="color: var(--muted);">{cs.data.summary}</p>
+            <ul class="space-y-1.5 text-sm font-semibold mb-5 list-none p-0" style="color: var(--text);">
+              {cs.data.metrics.slice(0, 2).map((m) => (
+                <li>📈 {m}</li>
+              ))}
+            </ul>
+            <a href={`/case-studies/${cs.id}/`} class="text-sm font-semibold no-underline mt-auto">
+              Read Case Study →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-20 border-y" style="background: var(--bg-subtle); border-color: var(--border-subtle);">
+    <div class="container-rds">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="badge-rds mb-3">Client Love</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">What Founders Say About Us</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {site.testimonials.map((t) => (
+          <blockquote class="card-rds p-6 m-0 flex flex-col reveal">
+            <div class="text-amber-500 text-base mb-3" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="text-[15px] leading-relaxed mb-5 flex-1" style="color: var(--text-secondary);">
+              “{t.quote}”
+            </p>
+            <footer>
+              <strong class="block text-sm" style="color: var(--text);">{t.name}</strong>
+              <span class="text-xs" style="color: var(--muted);">{t.role}</span>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST BLOGS -->
+  <section class="py-20" style="background: var(--bg);">
+    <div class="container-rds">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <span class="badge-rds mb-3">Growth Library</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold m-0">Latest Guides &amp; Insights</h2>
+        </div>
+        <a href="/blog/" class="btn-outline-rds self-start">Explore All Blogs →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {allBlogs.map((b) => (
+          <a href={`/blog/${b.id}/`} class="card-rds overflow-hidden no-underline flex flex-col reveal group">
+            <img
+              src={b.data.thumbnail}
+              alt={b.data.title}
+              width="800"
+              height="450"
+              loading="lazy"
+              decoding="async"
+              class="w-full aspect-video object-cover border-b"
+              style="border-color: var(--border-subtle);"
+            />
+            <div class="p-6 flex flex-col flex-1">
+              <span class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--accent);">
+                {b.data.pillar}
+              </span>
+              <h3 class="text-lg font-bold mb-2 leading-snug group-hover:underline" style="color: var(--text);">
+                {b.data.title}
+              </h3>
+              <p class="text-sm mb-4 flex-1 line-clamp-3" style="color: var(--muted);">
+                {b.data.description}
+              </p>
+              <div class="flex items-center justify-between text-xs font-medium mt-auto pt-3 border-t" style="border-color: var(--border-subtle); color: var(--muted);">
+                <span>{b.data.readTime}</span>
+                <span style="color: var(--accent);" class="font-semibold">Read Guide →</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS MARQUEE (Preserved seamless loop with lazy WebP logos + real alt names!) -->
+  <section class="py-16 border-t overflow-hidden" style="background: var(--bg-subtle); border-color: var(--border-subtle);">
+    <div class="container-rds text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Trusted by Teams Worldwide</h2>
+      <p style="color: var(--muted);">Startups, brands, and enterprises across 10+ industries.</p>
+    </div>
+
+    <div class="marquee-wrap overflow-hidden w-full">
+      <div class="marquee-track items-center px-6">
+        {site.clients.concat(site.clients).map((c) => (
+          <div class="h-16 px-5 py-2.5 rounded-xl border bg-white flex items-center justify-center shrink-0" style="border-color: var(--border-subtle);">
+            <img
+              src={c.file}
+              alt={`${c.name} logo`}
+              width="120"
+              height="44"
+              loading="lazy"
+              decoding="async"
+              class="h-10 w-auto max-w-[120px] object-contain"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="container-rds pt-16">
+    <LeadCta />
+  </div>
+
+  <!-- Preserved Hero Slide Animation -->
+  <script is:inline define:vars={{ slides: site.heroSlides }}>
+    (function () {
+      var titleEl = document.getElementById('homeHeroTitle');
+      var tagEl = document.getElementById('homeHeroTag');
+      if (!titleEl || !tagEl || !Array.isArray(slides) || slides.length < 2) return;
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+      var idx = 0;
+      setInterval(function () {
+        titleEl.classList.remove('hero-fly-in');
+        tagEl.classList.remove('hero-fly-in');
+        titleEl.classList.add('hero-fly-out');
+        tagEl.classList.add('hero-fly-out');
+        setTimeout(function () {
+          idx = (idx + 1) % slides.length;
+          titleEl.textContent = slides[idx].title;
+          tagEl.textContent = slides[idx].tag;
+          titleEl.classList.remove('hero-fly-out');
+          tagEl.classList.remove('hero-fly-out');
+          void titleEl.offsetWidth;
+          titleEl.classList.add('hero-fly-in');
+          tagEl.classList.add('hero-fly-in');
+        }, 360);
+      }, 4200);
+    })();
+  </script>
+</BaseLayout>

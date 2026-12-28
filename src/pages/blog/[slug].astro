@@ -1,0 +1,219 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadCta from '../../components/LeadCta.astro';
+import site from '../../content/settings/site.json';
+
+export async function getStaticPaths() {
+  const blogs = await getCollection('blogs');
+  return blogs.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+
+const related = (await getCollection('blogs'))
+  .filter((b) => !b.data.draft && b.id !== post.id && b.data.pillar === post.data.pillar)
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+  .slice(0, 3);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  image: [new URL(post.data.heroImage, site.domain).toString()],
+  datePublished: post.data.publishDate.toISOString(),
+  dateModified: (post.data.updatedDate || post.data.publishDate).toISOString(),
+  author: { '@type': 'Organization', name: post.data.author },
+  publisher: {
+    '@type': 'Organization',
+    name: site.name,
+    logo: { '@type': 'ImageObject', url: `${site.domain}/images/brand/logo-512.webp` },
+  },
+  mainEntityOfPage: new URL(`/blog/${post.id}/`, site.domain).toString(),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.domain },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${site.domain}/blog/` },
+    { '@type': 'ListItem', position: 3, name: post.data.title, item: `${site.domain}/blog/${post.id}/` },
+  ],
+};
+
+const faqSchema = post.data.faqs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: post.data.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    }
+  : null;
+
+const schemas = [articleSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])];
+---
+
+<BaseLayout
+  title={`${post.data.title} | RDS Group`}
+  description={post.data.description}
+  image={post.data.heroImage}
+  type="article"
+  publishDate={post.data.publishDate}
+  updatedDate={post.data.updatedDate}
+  noindex={post.data.draft}
+  schemas={schemas}
+>
+  <!-- Hero Banner -->
+  <article>
+    <header class="hero-dark py-16 lg:py-20">
+      <img src={post.data.heroImage} alt={post.data.title} fetchpriority="high" class="hero-media-bg !opacity-30" />
+      <div class="hero-scrim"></div>
+      <div class="container-rds relative z-10 max-w-4xl">
+        <nav class="text-sm text-slate-200 mb-4" aria-label="Breadcrumb">
+          <a href="/" class="text-slate-200 no-underline">Home</a> ›{' '}
+          <a href="/blog/" class="text-slate-200 no-underline">Blog</a> ›{' '}
+          <span>{post.data.pillar}</span>
+        </nav>
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-white border border-white/25 mb-4">
+          {post.data.pillar}
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight mb-4">{post.data.title}</h1>
+        <p class="text-lg text-slate-200 mb-5">{post.data.description}</p>
+        <div class="flex flex-wrap items-center gap-4 text-sm text-slate-200">
+          <span>By <strong class="text-white">{post.data.author}</strong></span>
+          <span>•</span>
+          <time datetime={post.data.publishDate.toISOString()}>
+            {post.data.publishDate.toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })}
+          </time>
+          <span>•</span>
+          <span>{post.data.readTime}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Prominent Full-Width Hero Image -->
+    <div class="container-rds max-w-4xl -mt-8 relative z-20 mb-10">
+      <img
+        src={post.data.heroImage}
+        alt={post.data.title}
+        width="1600"
+        height="900"
+        class="w-full rounded-2xl border shadow-xl aspect-video object-cover"
+        style="border-color: var(--border);"
+      />
+    </div>
+
+    <!-- Article Body + Sticky TOC / Lead Sidebar -->
+    <div class="container-rds grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16">
+      <div class="lg:col-span-8">
+        <div class="blog-prose max-w-none">
+          <Content />
+        </div>
+
+        <!-- Bottom CTA Banner Image -->
+        <figure class="my-10">
+          <img
+            src={post.data.bannerCta}
+            alt={`${post.data.ctaHeadline} — RDS Group`}
+            width="1200"
+            height="450"
+            loading="lazy"
+            decoding="async"
+            class="w-full rounded-2xl border shadow-md"
+            style="border-color: var(--border-subtle);"
+          />
+        </figure>
+
+        <!-- FAQ Accordion (Matches FAQPage JSON-LD) -->
+        {post.data.faqs.length > 0 && (
+          <section class="mt-12 pt-8 border-t" style="border-color: var(--border);">
+            <h2 class="text-2xl sm:text-3xl font-extrabold mb-6">Frequently Asked Questions</h2>
+            <div class="space-y-3">
+              {post.data.faqs.map((f) => (
+                <details class="card-rds p-5">
+                  <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-4" style="color: var(--text);">
+                    <span>{f.question}</span>
+                    <span style="color: var(--accent);" class="text-xl">+</span>
+                  </summary>
+                  <p class="text-sm mt-3 mb-0 leading-relaxed" style="color: var(--muted);">{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Inline Lead CTA -->
+        <div class="mt-12">
+          <LeadCta
+            serviceSlug={post.data.ctaService}
+            headline={post.data.ctaHeadline}
+            subtext={post.data.ctaSubtext}
+          />
+        </div>
+      </div>
+
+      <!-- Sticky Sidebar -->
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24 self-start">
+        {toc.length > 0 && (
+          <nav class="card-rds p-6" aria-label="Table of contents">
+            <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--text);">In This Guide</h2>
+            <ul class="space-y-2 list-none p-0 text-sm">
+              {toc.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`} class="no-underline hover:underline" style="color: var(--text-secondary);">
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        <div class="card-rds p-6 space-y-4">
+          <span class="badge-rds">Free Strategy Audit</span>
+          <h2 class="text-lg font-bold m-0">{post.data.ctaHeadline}</h2>
+          <p class="text-sm m-0" style="color: var(--muted);">{post.data.ctaSubtext}</p>
+          <a href={`/contact/?service=${post.data.ctaService}`} class="btn-primary-rds w-full text-sm">
+            Get Free Estimate →
+          </a>
+          <a
+            href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi RDS Group, I just read "${post.data.title}" and want to discuss a project.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline-rds w-full text-sm"
+          >
+            💬 Ask on WhatsApp
+          </a>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <!-- Related Posts -->
+  {related.length > 0 && (
+    <section class="py-16 border-t" style="background: var(--bg-subtle); border-color: var(--border-subtle);">
+      <div class="container-rds">
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-8">Related Guides You’ll Love</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {related.map((b) => (
+            <a href={`/blog/${b.id}/`} class="card-rds overflow-hidden no-underline flex flex-col">
+              <img src={b.data.thumbnail} alt={b.data.title} width="800" height="450" loading="lazy" class="w-full aspect-video object-cover" />
+              <div class="p-5 flex flex-col flex-1">
+                <span class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--accent);">{b.data.pillar}</span>
+                <h3 class="text-base font-bold leading-snug mb-2" style="color: var(--text);">{b.data.title}</h3>
+                <span class="text-xs font-semibold mt-auto" style="color: var(--accent);">Read Guide →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

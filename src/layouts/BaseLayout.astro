@@ -1,0 +1,424 @@
+---
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import site from '../content/settings/site.json';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Chatbot from '../components/Chatbot.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishDate?: Date;
+  updatedDate?: Date;
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = site.description,
+  image = '/images/brand/logo-512.webp',
+  type = 'website',
+  publishDate,
+  updatedDate,
+  noindex = false,
+  schemas = [],
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, site.domain).toString();
+const ogImageUrl = image.startsWith('http') ? image : new URL(image, site.domain).toString();
+
+const allServices = (await getCollection('services'))
+  .filter((s) => s.data.active)
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => ({
+    slug: s.id,
+    title: s.data.title,
+    icon: s.data.icon,
+    lottie: s.data.lottie,
+    category: s.data.category,
+  }));
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: site.domain,
+  logo: new URL('/images/brand/logo-512.webp', site.domain).toString(),
+  email: site.email,
+  telephone: site.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.countryCode,
+  },
+  sameAs: Object.values(site.socials),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="/images/brand/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    {publishDate && <meta property="article:published_time" content={publishDate.toISOString()} />}
+    {updatedDate && <meta property="article:modified_time" content={updatedDate.toISOString()} />}
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Google Fonts with preconnect & swap for crisp modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Zero-FOUC Theme Initialization -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rds-theme');
+          var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg"
+      style="background: var(--accent); color: var(--accent-contrast);"
+    >
+      Skip to main content
+    </a>
+
+    <Header services={allServices} currentPath={Astro.url.pathname} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer />
+    <Chatbot />
+
+    <!-- Lightweight Client Interactivity: Theme, Mega Menu, Lazy Lottie, Chatbot, Newsletter, Reveals -->
+    <script is:inline>
+      (function () {
+        // ===== Lazy Load Lottie Player Script (pinned version, only fetched when needed) =====
+        var lottieScriptPromise = null;
+        function ensureLottiePlayer() {
+          if (customElements && customElements.get('lottie-player')) {
+            return Promise.resolve();
+          }
+          if (lottieScriptPromise) return lottieScriptPromise;
+          lottieScriptPromise = new Promise(function (resolve) {
+            var s = document.createElement('script');
+            s.src = 'https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js';
+            s.defer = true;
+            s.onload = resolve;
+            s.onerror = resolve;
+            document.head.appendChild(s);
+          });
+          return lottieScriptPromise;
+        }
+
+        function mountLottie(slot) {
+          if (!slot || slot.dataset.lottieLoaded === '1') return;
+          var src = slot.getAttribute('data-lottie-src') || slot.getAttribute('data-mega-lottie');
+          if (!src) return;
+          slot.dataset.lottieLoaded = '1';
+          ensureLottiePlayer().then(function () {
+            if (slot.querySelector('lottie-player')) return;
+            var el = document.createElement('lottie-player');
+            el.setAttribute('src', src);
+            el.setAttribute('background', 'transparent');
+            el.setAttribute('speed', '1');
+            el.setAttribute('loop', '');
+            el.setAttribute('autoplay', '');
+            el.style.width = '100%';
+            el.style.height = '100%';
+            slot.innerHTML = '';
+            slot.appendChild(el);
+          });
+        }
+
+        // Observe viewport Lotties & pause when off-screen for smooth 60fps scrolling
+        var slots = document.querySelectorAll('.rds-lottie-slot');
+        if ('IntersectionObserver' in window && slots.length) {
+          var lio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              var slot = entry.target;
+              var player = slot.querySelector('lottie-player');
+              if (entry.isIntersecting) {
+                mountLottie(slot);
+                if (player && player.play) try { player.play(); } catch (e) {}
+              } else if (player && player.pause) {
+                try { player.pause(); } catch (e) {}
+              }
+            });
+          }, { rootMargin: '120px' });
+          slots.forEach(function (slot) {
+            if (slot.dataset.lottieEager === 'true') {
+              mountLottie(slot);
+            } else {
+              lio.observe(slot);
+            }
+          });
+        } else {
+          slots.forEach(mountLottie);
+        }
+
+        // ===== Theme Toggle =====
+        var themeBtn = document.getElementById('themeToggle');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var cur = document.documentElement.getAttribute('data-theme') || 'light';
+            var next = cur === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('rds-theme', next); } catch (e) {}
+          });
+        }
+
+        // ===== Desktop Mega Menus (lazy-mount their Lotties only on open!) =====
+        var triggers = document.querySelectorAll('[data-mega-trigger]');
+        var panels = document.querySelectorAll('.mega-panel');
+        function closeAllMegas() {
+          panels.forEach(function (p) { p.classList.add('hidden'); });
+          triggers.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
+        }
+        triggers.forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var id = btn.getAttribute('data-mega-trigger');
+            var panel = document.getElementById(id);
+            if (!panel) return;
+            var isOpen = !panel.classList.contains('hidden');
+            closeAllMegas();
+            if (!isOpen) {
+              panel.classList.remove('hidden');
+              btn.setAttribute('aria-expanded', 'true');
+              panel.querySelectorAll('[data-mega-lottie]').forEach(mountLottie);
+            }
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.mega-panel') && !e.target.closest('[data-mega-trigger]')) {
+            closeAllMegas();
+          }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeAllMegas();
+            var mNav = document.getElementById('mobileNav');
+            var mBtn = document.getElementById('mobileMenuBtn');
+            if (mNav && !mNav.classList.contains('hidden')) {
+              mNav.classList.add('hidden');
+              mBtn && mBtn.setAttribute('aria-expanded', 'false');
+            }
+          }
+        });
+
+        // ===== Mobile Nav =====
+        var mobileBtn = document.getElementById('mobileMenuBtn');
+        var mobileNav = document.getElementById('mobileNav');
+        if (mobileBtn && mobileNav) {
+          mobileBtn.addEventListener('click', function () {
+            var hidden = mobileNav.classList.toggle('hidden');
+            mobileBtn.setAttribute('aria-expanded', String(!hidden));
+            document.body.style.overflow = hidden ? '' : 'hidden';
+          });
+          mobileNav.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', function () {
+              mobileNav.classList.add('hidden');
+              mobileBtn.setAttribute('aria-expanded', 'false');
+              document.body.style.overflow = '';
+            });
+          });
+        }
+
+        // ===== Scroll Reveals =====
+        var reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window && reveals.length) {
+          var rio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                rio.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1 });
+          reveals.forEach(function (el) { rio.observe(el); });
+        } else {
+          reveals.forEach(function (el) { el.classList.add('show'); });
+        }
+
+        // ===== Newsletter Form =====
+        var nlForm = document.getElementById('newsletterForm');
+        var nlStatus = document.getElementById('newsletterStatus');
+        if (nlForm && nlStatus) {
+          nlForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var email = nlForm.querySelector('input[name="email"]').value.trim();
+            if (!email) return;
+            nlStatus.textContent = 'Subscribing...';
+            nlStatus.style.color = 'var(--muted)';
+            fetch('/api/newsletter', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: email, source_page: location.pathname }),
+            })
+              .then(function (r) { return r.json(); })
+              .then(function (res) {
+                if (res.status === 'ok') {
+                  nlStatus.textContent = res.message || 'Subscribed! Welcome aboard.';
+                  nlStatus.style.color = 'var(--success)';
+                  nlForm.reset();
+                } else {
+                  nlStatus.textContent = res.message || 'Please enter a valid email.';
+                  nlStatus.style.color = 'var(--danger)';
+                }
+              })
+              .catch(function () {
+                nlStatus.textContent = 'Unable to connect right now. Please try again.';
+                nlStatus.style.color = 'var(--danger)';
+              });
+          });
+        }
+
+        // ===== Upgraded Chatbot (No lost first message, Enter key, All 5 options, Direct WhatsApp link) =====
+        var chatToggle = document.getElementById('chatbotToggle');
+        var chatBox = document.getElementById('chatbotBox');
+        var chatClose = document.getElementById('chatbotClose');
+        var chatReset = document.getElementById('chatbotReset');
+        var chatMessages = document.getElementById('chatMessages');
+        var chatForm = document.getElementById('chatForm');
+        var chatInput = document.getElementById('chatInput');
+        var waNum = (chatBox && chatBox.getAttribute('data-whatsapp')) || '917376200473';
+        var step = 0;
+        var lead = { name: '', phone: '', need: '' };
+
+        function addMsg(text, who, waUrl) {
+          if (!chatMessages) return;
+          var wrap = document.createElement('div');
+          wrap.className = who === 'user' ? 'flex justify-end' : 'flex justify-start';
+          var bubble = document.createElement('div');
+          bubble.className = 'max-w-[85%] px-3.5 py-2.5 rounded-2xl leading-relaxed whitespace-pre-line';
+          if (who === 'user') {
+            bubble.style.background = 'var(--accent)';
+            bubble.style.color = 'var(--accent-contrast)';
+          } else {
+            bubble.style.background = 'var(--surface-elevated)';
+            bubble.style.color = 'var(--text)';
+            bubble.style.border = '1px solid var(--border-subtle)';
+          }
+          bubble.textContent = text;
+          if (waUrl) {
+            var a = document.createElement('a');
+            a.href = waUrl;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'block mt-2 font-semibold underline';
+            a.style.color = 'var(--accent)';
+            a.textContent = 'Continue on WhatsApp →';
+            bubble.appendChild(a);
+          }
+          wrap.appendChild(bubble);
+          chatMessages.appendChild(wrap);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function resetChat() {
+          step = 0;
+          lead = { name: '', phone: '', need: '' };
+          if (chatMessages) chatMessages.innerHTML = '';
+          addMsg("Hi! Welcome to RDS Group.\nWhat is your name?", 'bot');
+        }
+
+        if (chatToggle && chatBox) {
+          resetChat();
+          chatToggle.addEventListener('click', function () {
+            var hidden = chatBox.classList.toggle('hidden');
+            chatToggle.setAttribute('aria-expanded', String(!hidden));
+            if (!hidden && chatInput) chatInput.focus();
+          });
+          chatClose && chatClose.addEventListener('click', function () {
+            chatBox.classList.add('hidden');
+            chatToggle.setAttribute('aria-expanded', 'false');
+          });
+          chatReset && chatReset.addEventListener('click', resetChat);
+          chatForm && chatForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var text = (chatInput.value || '').trim();
+            if (!text) return;
+            addMsg(text, 'user');
+            chatInput.value = '';
+            setTimeout(function () {
+              if (step === 0) {
+                lead.name = text;
+                step = 1;
+                addMsg('Nice to meet you, ' + lead.name + '! What is your phone / WhatsApp number?', 'bot');
+              } else if (step === 1) {
+                lead.phone = text;
+                step = 2;
+                addMsg('Thanks! What do you need help with?\n1. Website Development\n2. Mobile App (Flutter/iOS/Android)\n3. Custom Software / ERP / CRM\n4. SEO & Digital Marketing\n5. UI/UX or Branding', 'bot');
+              } else if (step === 2) {
+                lead.need = text;
+                step = 3;
+                var lower = text.toLowerCase();
+                var reply = 'Awesome — our strategy team can help you build and scale that!';
+                if (text.includes('1') || lower.includes('web')) reply = 'We build ultra-fast, SEO-first websites and web apps.';
+                else if (text.includes('2') || lower.includes('app') || lower.includes('mobile')) reply = 'We build high-performance Flutter, Android & iOS apps.';
+                else if (text.includes('3') || lower.includes('erp') || lower.includes('crm') || lower.includes('software')) reply = 'We engineer custom ERP, CRM, HMS, LMS & automation platforms.';
+                else if (text.includes('4') || lower.includes('seo') || lower.includes('market')) reply = 'We run ROI-focused SEO, content & performance marketing.';
+                else if (text.includes('5') || lower.includes('ui') || lower.includes('ux') || lower.includes('brand')) reply = 'We craft conversion-first UI/UX designs and brand identities.';
+
+                var msg = "Hi RDS Group, I'm " + lead.name + ' (' + lead.phone + '). I need help with: ' + lead.need;
+                var waUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg);
+                addMsg(reply + '\nClick below to chat directly with our team:', 'bot', waUrl);
+              } else {
+                var follow = "Hi RDS Group, I'm " + lead.name + ' (' + lead.phone + '). Follow-up: ' + text;
+                addMsg('Got it! Tap below to send this directly on WhatsApp or hit Reset.', 'bot', 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(follow));
+              }
+            }, 350);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

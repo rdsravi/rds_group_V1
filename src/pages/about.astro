@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LottiePlayer from '../components/LottiePlayer.astro';
+import LeadCta from '../components/LeadCta.astro';
+import site from '../content/settings/site.json';
+
+const pillars = [
+  {
+    badge: '🎯',
+    title: 'Our Mission',
+    lead: 'Empower businesses with technology that drives measurable results.',
+    desc: 'We turn complex ideas into fast, scalable, and reliable digital systems—solving real operational and growth bottlenecks rather than just writing code.',
+    points: ['Build products that solve real problems', 'Deliver scalable edge architecture', 'Balance innovation with reliability', 'Make great technology accessible'],
+    lottie: '/animations/ww-tech.json',
+    reverse: false,
+  },
+  {
+    badge: '🌍',
+    title: 'Our Vision',
+    lead: 'A future where every ambitious business can compete globally online.',
+    desc: 'We aim to be the most trusted long-term technology and growth partner for startups and SMEs—known for clarity, ownership, and fast execution.',
+    points: ['Create long-lasting digital ecosystems', 'Guide founders from idea to scale', 'Operate as a partner, not a vendor', 'Ship solutions that stand the test of time'],
+    lottie: '/animations/tech-automatic.json',
+    reverse: true,
+  },
+  {
+    badge: '💎',
+    title: 'Our Values',
+    lead: 'Principles that shape every line of code and client relationship.',
+    desc: 'Trust, transparency, and craftsmanship come first. We treat your product, SEO visibility, and revenue metrics like our own.',
+    points: ['Quality First — no sloppy shortcuts', 'Transparency — clear timelines & pricing', 'Ownership — end-to-end accountability', 'Growth Mindset — always learning & improving'],
+    lottie: '/animations/for-business.json',
+    reverse: false,
+  },
+];
+---
+
+<BaseLayout
+  title={`About Us — ${site.name} | Technology & Digital Growth Partner`}
+  description="Meet RDS Group: a technology-driven IT & digital services company in Lucknow building fast websites, Flutter apps, custom software, and SEO growth engines."
+>
+  <section class="hero-dark py-20 lg:py-24">
+    <img src="/media/wave.webp" alt="" aria-hidden="true" class="hero-media-bg !opacity-25" />
+    <div class="hero-scrim"></div>
+    <div class="container-rds relative z-10 max-w-3xl">
+      <nav class="text-sm text-slate-200 mb-4" aria-label="Breadcrumb">
+        <a href="/" class="text-slate-200 hover:text-white no-underline">Home</a> › <span>About Us</span>
+      </nav>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">About RDS Group</h1>
+      <p class="text-lg text-slate-200">
+        Strategy, high-contrast UI/UX design, engineering, and SEO growth — united under one accountable team.
+      </p>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="py-20" style="background: var(--bg);">
+    <div class="container-rds grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-5 reveal">
+        <span class="badge-rds">Who We Are</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">Building Digital Products That Earn Trust</h2>
+        <p class="text-lg" style="color: var(--text-secondary);">
+          Based in {site.address.city}, {site.address.state}, RDS Group builds scalable, secure, and future-ready websites, mobile apps, and business automation platforms for startups and enterprises across {site.address.country} and beyond.
+        </p>
+        <p style="color: var(--muted);">
+          Whether it is a conversion-first website, Flutter app, custom ERP/CRM, or a compounding content SEO engine, we combine craftsmanship with real business thinking.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
+          {site.stats.map((st) => (
+            <div class="p-4 rounded-xl border text-center" style="background: var(--surface); border-color: var(--border-subtle);">
+              <div class="text-2xl font-extrabold" style="color: var(--accent);">{st.value}</div>
+              <div class="text-xs font-semibold mt-1" style="color: var(--text);">{st.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="lg:col-span-5 flex justify-center reveal">
+        <LottiePlayer src="/animations/dev-about.json" label="RDS Group engineering team animation" class="w-full max-w-[380px] aspect-square" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission, Vision, Values (Preserved Lotties!) -->
+  <section class="py-12 space-y-16" style="background: var(--bg-subtle);">
+    <div class="container-rds space-y-16 py-8">
+      {pillars.map((p) => (
+        <div class={`grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal ${p.reverse ? 'lg:flex-row-reverse' : ''}`}>
+          <div class={`lg:col-span-7 card-rds p-8 space-y-4 ${p.reverse ? 'lg:order-2' : ''}`}>
+            <span class="text-3xl" aria-hidden="true">{p.badge}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold m-0">{p.title}</h2>
+            <p class="text-lg font-semibold" style="color: var(--accent);">{p.lead}</p>
+            <p style="color: var(--muted);">{p.desc}</p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 list-none p-0 text-sm font-medium" style="color: var(--text-secondary);">
+              {p.points.map((pt) => (
+                <li class="flex items-start gap-2"><span style="color: var(--accent);">✓</span><span>{pt}</span></li>
+              ))}
+            </ul>
+          </div>
+          <div class={`lg:col-span-5 flex justify-center ${p.reverse ? 'lg:order-1' : ''}`}>
+            <LottiePlayer src={p.lottie} label={`${p.title} animation`} class="w-full max-w-[340px] aspect-square" />
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="py-20" style="background: var(--bg);">
+    <div class="container-rds">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="badge-rds mb-3">How We Work</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">A Clear 4-Step Delivery Process</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[
+          { idx: '01', t: 'Discover', d: 'Understand goals, buyers, SEO keywords, and operational bottlenecks.' },
+          { idx: '02', t: 'Design', d: 'Create accessible, high-contrast prototypes aligned to conversion.' },
+          { idx: '03', t: 'Build', d: 'Engineer with clean code, edge speed, security, and schema markup.' },
+          { idx: '04', t: 'Launch & Scale', d: 'Deploy globally, measure leads, and optimize continuously.' },
+        ].map((step) => (
+          <div class="card-rds p-6 reveal">
+            <div class="text-3xl font-extrabold mb-3" style="color: var(--accent);">{step.idx}</div>
+            <h3 class="text-xl font-bold mb-2">{step.t}</h3>
+            <p class="text-sm m-0" style="color: var(--muted);">{step.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="container-rds pb-8">
+    <LeadCta headline="Let’s Build Something Remarkable Together" subtext="Talk directly with our Lucknow product & engineering team about your roadmap." />
+  </div>
+</BaseLayout>

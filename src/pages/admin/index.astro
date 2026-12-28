@@ -1,0 +1,226 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const blogCount = (await getCollection('blogs')).length;
+const publishedBlogs = (await getCollection('blogs')).filter((b) => !b.data.draft).length;
+const serviceCount = (await getCollection('services')).filter((s) => s.data.active).length;
+const jobCount = (await getCollection('careers')).filter((j) => j.data.active).length;
+---
+
+<BaseLayout title="Admin Dashboard — RDS Group" description="Internal admin dashboard protected by Cloudflare Access." noindex={true}>
+  <section class="py-12">
+    <div class="container-rds space-y-8">
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b" style="border-color: var(--border);">
+        <div>
+          <span class="badge-rds mb-2">Protected by Cloudflare Access</span>
+          <h1 class="text-3xl font-extrabold m-0">RDS Group Admin Panel</h1>
+          <p class="text-sm m-0 mt-1" style="color: var(--muted);">
+            Manage all leads, job applications, newsletter subscribers, and jump straight into editing every static page, blog &amp; banner.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer" class="btn-primary-rds !py-2.5 text-sm">
+            ✏️ Open Content CMS (Pages CMS)
+          </a>
+          <a href="/" class="btn-outline-rds !py-2.5 text-sm">View Live Site →</a>
+        </div>
+      </div>
+
+      <!-- Content + Live D1 Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-6 gap-4">
+        <div class="card-rds p-5">
+          <div class="text-2xl font-extrabold" style="color: var(--accent);">{publishedBlogs}/{blogCount}</div>
+          <div class="text-xs font-semibold mt-1" style="color: var(--muted);">Live / Total Blogs</div>
+        </div>
+        <div class="card-rds p-5">
+          <div class="text-2xl font-extrabold" style="color: var(--text);">{serviceCount}</div>
+          <div class="text-xs font-semibold mt-1" style="color: var(--muted);">Active Services</div>
+        </div>
+        <div class="card-rds p-5">
+          <div class="text-2xl font-extrabold" style="color: var(--text);">{jobCount}</div>
+          <div class="text-xs font-semibold mt-1" style="color: var(--muted);">Open Jobs</div>
+        </div>
+        <div class="card-rds p-5">
+          <div id="statContacts" class="text-2xl font-extrabold" style="color: var(--accent);">—</div>
+          <div class="text-xs font-semibold mt-1" style="color: var(--muted);">Lead Enquiries</div>
+        </div>
+        <div class="card-rds p-5">
+          <div id="statApps" class="text-2xl font-extrabold" style="color: var(--text);">—</div>
+          <div class="text-xs font-semibold mt-1" style="color: var(--muted);">Job Applications</div>
+        </div>
+        <div class="card-rds p-5">
+          <div id="statSubs" class="text-2xl font-extrabold" style="color: var(--text);">—</div>
+          <div class="text-xs font-semibold mt-1" style="color: var(--muted);">Subscribers</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-admin-tab="contacts" class="admin-tab btn-primary-rds !py-2 !px-4 text-sm">Leads &amp; Enquiries</button>
+        <button type="button" data-admin-tab="applications" class="admin-tab btn-outline-rds !py-2 !px-4 text-sm">Job Applications</button>
+        <button type="button" data-admin-tab="subscribers" class="admin-tab btn-outline-rds !py-2 !px-4 text-sm">Newsletter List</button>
+        <button type="button" data-admin-tab="cms" class="admin-tab btn-outline-rds !py-2 !px-4 text-sm">Edit Site Content</button>
+      </div>
+
+      <!-- Panel: Contacts -->
+      <div id="panel-contacts" class="admin-panel card-rds p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold m-0">Contact Leads (Cloudflare D1)</h2>
+          <button type="button" id="exportContactsBtn" class="btn-outline-rds !py-1.5 !px-3 text-xs">Export CSV</button>
+        </div>
+        <div id="contactsTable" class="overflow-x-auto text-sm">Loading enquiries...</div>
+      </div>
+
+      <!-- Panel: Applications -->
+      <div id="panel-applications" class="admin-panel hidden card-rds p-6 space-y-4">
+        <h2 class="text-xl font-bold m-0">Career Applications &amp; Resumes (D1 + R2)</h2>
+        <div id="appsTable" class="overflow-x-auto text-sm">Loading applications...</div>
+      </div>
+
+      <!-- Panel: Subscribers -->
+      <div id="panel-subscribers" class="admin-panel hidden card-rds p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold m-0">Newsletter Subscribers</h2>
+          <button type="button" id="exportSubsBtn" class="btn-outline-rds !py-1.5 !px-3 text-xs">Export CSV</button>
+        </div>
+        <div id="subsTable" class="overflow-x-auto text-sm">Loading subscribers...</div>
+      </div>
+
+      <!-- Panel: CMS Quick Links -->
+      <div id="panel-cms" class="admin-panel hidden card-rds p-6 space-y-4">
+        <h2 class="text-xl font-bold m-0">Everything Controlled by Pages CMS (Auto-Rebuilds Static Site)</h2>
+        <p class="text-sm" style="color: var(--muted);">
+          Your repository ships with a pre-configured <code>.pages.yml</code> schema. Connect this GitHub repo to Pages CMS once, and you can visually edit every file below without touching code:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          {[
+            ['Site Settings & Hero', 'src/content/settings/site.json', 'Brand name, phone, WhatsApp, address, stats, hero slides & testimonials'],
+            ['100+ Blog Articles', 'src/content/blogs/', 'Full Markdown, SEO meta, FAQs, Hero + Thumbnail + Mid/CTA WebP banners'],
+            ['11 Service Pages', 'src/content/services/', 'Headings, deliverables, highlights, process steps & FAQs'],
+            ['Careers & Roles', 'src/content/careers/', 'Open jobs, experience, location, active toggle & requirements'],
+            ['Case Studies', 'src/content/case-studies/', 'Client results, metrics & tech stack cards'],
+            ['Security Setup', 'Cloudflare Access', 'Protect /admin/* and /api/admin/* via Zero Trust Email OTP / Google login'],
+          ].map(([t, p, d]) => (
+            <div class="p-4 rounded-xl border" style="background: var(--surface); border-color: var(--border-subtle);">
+              <strong class="block mb-1" style="color: var(--text);">{t}</strong>
+              <code class="text-xs block mb-2" style="color: var(--accent);">{p}</code>
+              <span style="color: var(--muted);">{d}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var contactsCache = [];
+      var subsCache = [];
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function csvDownload(filename, rows) {
+        if (!rows.length) return alert('No rows to export.');
+        var keys = Object.keys(rows[0]);
+        var csv = [keys.join(',')].concat(rows.map(function (r) {
+          return keys.map(function (k) { return '"' + String(r[k] == null ? '' : r[k]).replace(/"/g, '""') + '"'; }).join(',');
+        })).join('\n');
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+      }
+
+      document.querySelectorAll('.admin-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tab = btn.getAttribute('data-admin-tab');
+          document.querySelectorAll('.admin-panel').forEach(function (p) { p.classList.add('hidden'); });
+          document.getElementById('panel-' + tab).classList.remove('hidden');
+          document.querySelectorAll('.admin-tab').forEach(function (b) {
+            b.className = b === btn ? 'admin-tab btn-primary-rds !py-2 !px-4 text-sm' : 'admin-tab btn-outline-rds !py-2 !px-4 text-sm';
+          });
+        });
+      });
+
+      document.getElementById('exportContactsBtn').addEventListener('click', function () { csvDownload('rds-leads.csv', contactsCache); });
+      document.getElementById('exportSubsBtn').addEventListener('click', function () { csvDownload('rds-subscribers.csv', subsCache); });
+
+      function showOfflineHint(el, msg) {
+        el.innerHTML = '<div class="p-4 rounded-xl border text-sm" style="background: var(--surface); border-color: var(--border-subtle); color: var(--muted);">' +
+          esc(msg) + '</div>';
+      }
+
+      fetch('/api/admin/summary')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) {
+          document.getElementById('statContacts').textContent = (d.contacts && d.contacts.total) || 0;
+          document.getElementById('statApps').textContent = (d.applications && d.applications.total) || 0;
+          document.getElementById('statSubs').textContent = (d.subscribers && d.subscribers.total) || 0;
+        })
+        .catch(function () {});
+
+      fetch('/api/admin/contacts')
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (d) {
+          contactsCache = d.items || [];
+          var el = document.getElementById('contactsTable');
+          if (!contactsCache.length) return showOfflineHint(el, 'No contact enquiries yet.');
+          el.innerHTML = '<table class="w-full text-left border-collapse"><thead><tr style="border-bottom:2px solid var(--border);"><th class="p-2">Name</th><th class="p-2">Email / Phone</th><th class="p-2">Service</th><th class="p-2">Message</th><th class="p-2">Status</th><th class="p-2">Date</th></tr></thead><tbody>' +
+            contactsCache.map(function (c) {
+              return '<tr style="border-bottom:1px solid var(--border-subtle);">' +
+                '<td class="p-2 font-semibold">' + esc(c.name) + '</td>' +
+                '<td class="p-2">' + esc(c.email) + '<br/><span style="color:var(--muted);">' + esc(c.phone) + '</span></td>' +
+                '<td class="p-2">' + esc(c.service || 'General') + '</td>' +
+                '<td class="p-2 max-w-xs">' + esc(c.message) + '</td>' +
+                '<td class="p-2"><span class="badge-rds">' + esc(c.status) + '</span></td>' +
+                '<td class="p-2 whitespace-nowrap">' + esc(c.created_at) + '</td></tr>';
+            }).join('') + '</tbody></table>';
+        })
+        .catch(function () {
+          showOfflineHint(document.getElementById('contactsTable'), 'Connect Cloudflare D1 & Worker API (see DEPLOY_CLOUDFLARE.md) to view live leads here.');
+        });
+
+      fetch('/api/admin/applications')
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (d) {
+          var rows = d.items || [];
+          var el = document.getElementById('appsTable');
+          if (!rows.length) return showOfflineHint(el, 'No job applications yet.');
+          el.innerHTML = '<table class="w-full text-left border-collapse"><thead><tr style="border-bottom:2px solid var(--border);"><th class="p-2">Applicant</th><th class="p-2">Role</th><th class="p-2">Contact</th><th class="p-2">Resume</th><th class="p-2">Status</th></tr></thead><tbody>' +
+            rows.map(function (a) {
+              return '<tr style="border-bottom:1px solid var(--border-subtle);">' +
+                '<td class="p-2 font-semibold">' + esc(a.name) + '</td>' +
+                '<td class="p-2">' + esc(a.job_role) + '</td>' +
+                '<td class="p-2">' + esc(a.email) + '<br/>' + esc(a.phone) + '</td>' +
+                '<td class="p-2"><a href="/api/admin/resume?key=' + encodeURIComponent(a.resume_key) + '" class="font-semibold">Download</a></td>' +
+                '<td class="p-2"><span class="badge-rds">' + esc(a.status) + '</span></td></tr>';
+            }).join('') + '</tbody></table>';
+        })
+        .catch(function () {
+          showOfflineHint(document.getElementById('appsTable'), 'Connect Cloudflare D1 + R2 to view career applications and resume PDFs here.');
+        });
+
+      fetch('/api/admin/subscribers')
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (d) {
+          subsCache = d.items || [];
+          var el = document.getElementById('subsTable');
+          if (!subsCache.length) return showOfflineHint(el, 'No newsletter subscribers yet.');
+          el.innerHTML = '<table class="w-full text-left border-collapse"><thead><tr style="border-bottom:2px solid var(--border);"><th class="p-2">Email</th><th class="p-2">Source</th><th class="p-2">Date</th></tr></thead><tbody>' +
+            subsCache.map(function (s) {
+              return '<tr style="border-bottom:1px solid var(--border-subtle);"><td class="p-2 font-medium">' + esc(s.email) + '</td><td class="p-2">' + esc(s.source_page) + '</td><td class="p-2">' + esc(s.created_at) + '</td></tr>';
+            }).join('') + '</tbody></table>';
+        })
+        .catch(function () {
+          showOfflineHint(document.getElementById('subsTable'), 'Connect Cloudflare D1 to view newsletter subscribers here.');
+        });
+    })();
+  </script>
+</BaseLayout>

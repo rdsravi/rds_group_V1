@@ -1,0 +1,47 @@
+---
+interface Props {
+  headline?: string;
+  subtext?: string;
+  serviceSlug?: string;
+  bannerImg?: string;
+}
+
+const {
+  headline = 'Ready to Turn Your Idea Into a Scalable Digital Product?',
+  subtext = 'Get a free 20-minute architecture & growth consultation with RDS Group.',
+  serviceSlug = '',
+  bannerImg = '',
+} = Astro.props;
+
+const contactHref = serviceSlug ? `/contact/?service=${encodeURIComponent(serviceSlug)}` : '/contact/';
+---
+
+<section class="relative overflow-hidden rounded-2xl border p-8 sm:p-10 hero-dark" style="border-color: var(--border);">
+  {bannerImg ? (
+    <img src={bannerImg} alt="" loading="lazy" decoding="async" class="hero-media-bg !opacity-35" />
+  ) : (
+    <img src="/media/world_earth.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="hero-media-bg !opacity-25" />
+  )}
+  <div class="hero-scrim"></div>
+  <div class="relative z-10 max-w-2xl">
+    <span class="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4 bg-white/15 text-white border border-white/25">
+      Free Strategy Call
+    </span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">{headline}</h2>
+    <p class="text-base sm:text-lg text-slate-200 mb-6">{subtext}</p>
+    <div class="flex flex-wrap gap-3">
+      <a href={contactHref} class="btn-primary-rds" data-track="service_cta_click">
+        Get Free Quote →
+      </a>
+      <a
+        href="https://wa.me/917376200473?text=Hi%20RDS%20Group%2C%20I%20want%20to%20discuss%20a%20project."
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track="whatsapp_click"
+        class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm no-underline border border-white/30 bg-white/10 text-white hover:bg-white/20 transition-colors"
+      >
+        💬 Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
