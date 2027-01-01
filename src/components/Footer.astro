@@ -1,0 +1,126 @@
+---
+import site from '../content/settings/site.json';
+const year = new Date().getFullYear();
+---
+
+<footer class="relative overflow-hidden border-t mt-20" style="border-color: var(--border); background-color: var(--bg-subtle);">
+  <!-- Subtle preserved animated WebP backdrop with strong frosted readability layer -->
+  <img
+    src="/media/internet_streaming.webp"
+    alt=""
+    aria-hidden="true"
+    loading="lazy"
+    decoding="async"
+    class="absolute inset-0 w-full h-full object-cover opacity-[0.08] pointer-events-none"
+  />
+  <div class="relative z-10 container-rds py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- Brand -->
+      <div class="lg:col-span-4 space-y-4">
+        <a href="/" class="inline-flex items-center gap-3 no-underline">
+          <img
+            src="/images/brand/logo.webp"
+            alt="RDS Group logo"
+            width="44"
+            height="44"
+            loading="lazy"
+            class="w-11 h-11 rounded-full object-contain bg-white p-0.5 shadow-sm"
+          />
+          <span class="text-xl font-extrabold" style="font-family: var(--font-display); color: var(--text);">
+            {site.name}
+          </span>
+        </a>
+        <p class="text-[15px] leading-relaxed max-w-sm" style="color: var(--muted);">
+          We build reliable digital products for startups and enterprises — from strategy, UI/UX, web &amp; mobile apps to custom ERP/CRM and SEO growth.
+        </p>
+        <div class="space-y-1.5 text-sm" style="color: var(--text-secondary);">
+          <p>
+            <strong style="color: var(--text);">Location:</strong>{' '}
+            {site.address.street}, {site.address.city}, {site.address.state}, {site.address.country}
+          </p>
+          <p>
+            <strong style="color: var(--text);">Email:</strong>{' '}
+            <a href={`mailto:${site.email}`} class="font-medium">{site.email}</a>
+          </p>
+          <p>
+            <strong style="color: var(--text);">Phone:</strong>{' '}
+            <a href={`tel:${site.phoneHref}`} class="font-medium">{site.phone}</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider mb-4" style="color: var(--text);">Services</h3>
+          <ul class="space-y-2.5 list-none p-0 m-0 text-sm">
+            <li><a href="/services/web-development/" class="no-underline" style="color: var(--muted);">Web Development</a></li>
+            <li><a href="/services/mobile-app-development/" class="no-underline" style="color: var(--muted);">Mobile Apps</a></li>
+            <li><a href="/services/custom-software/" class="no-underline" style="color: var(--muted);">Custom Software</a></li>
+            <li><a href="/services/ui-ux-design/" class="no-underline" style="color: var(--muted);">UI/UX Design</a></li>
+            <li><a href="/services/ecommerce-development/" class="no-underline" style="color: var(--muted);">E-Commerce</a></li>
+            <li><a href="/services/marketing-strategy/" class="no-underline" style="color: var(--muted);">SEO &amp; Marketing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider mb-4" style="color: var(--text);">Company</h3>
+          <ul class="space-y-2.5 list-none p-0 m-0 text-sm">
+            <li><a href="/about/" class="no-underline" style="color: var(--muted);">About Us</a></li>
+            <li><a href="/case-studies/" class="no-underline" style="color: var(--muted);">Case Studies</a></li>
+            <li><a href="/blog/" class="no-underline" style="color: var(--muted);">Blogs &amp; Guides</a></li>
+            <li><a href="/careers/" class="no-underline" style="color: var(--muted);">Careers</a></li>
+            <li><a href="/contact/" class="no-underline" style="color: var(--muted);">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider mb-4" style="color: var(--text);">Legal &amp; Tools</h3>
+          <ul class="space-y-2.5 list-none p-0 m-0 text-sm">
+            <li><a href="/privacy-policy/" class="no-underline" style="color: var(--muted);">Privacy Policy</a></li>
+            <li><a href="/terms-of-use/" class="no-underline" style="color: var(--muted);">Terms of Use</a></li>
+            <li><a href="/cookie-policy/" class="no-underline" style="color: var(--muted);">Cookie Policy</a></li>
+            <li><a href="/sitemap-index.xml" class="no-underline" style="color: var(--muted);">Sitemap</a></li>
+            <li><a href="/admin/" class="no-underline" style="color: var(--muted);">Admin Panel</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="lg:col-span-3 space-y-4">
+        <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--text);">Weekly Growth Insights</h3>
+        <p class="text-sm" style="color: var(--muted);">
+          Get practical guides on web, apps, AI &amp; SEO straight to your inbox. No spam.
+        </p>
+        <form id="newsletterForm" class="flex flex-col gap-2.5">
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input
+            id="newsletterEmail"
+            type="email"
+            name="email"
+            required
+            placeholder="you@company.com"
+            class="input-rds !py-2.5 text-sm"
+          />
+          <button type="submit" class="btn-primary-rds !py-2.5 w-full text-sm">
+            Subscribe Free →
+          </button>
+          <p id="newsletterStatus" class="text-xs font-medium min-h-[1rem]" role="status" aria-live="polite"></p>
+        </form>
+        <div class="flex flex-wrap gap-3 pt-1 text-sm font-medium">
+          <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={site.socials.twitter} target="_blank" rel="noopener noreferrer">X</a>
+          <a href={site.socials.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-sm" style="border-color: var(--border); color: var(--muted);">
+      <span>© {year} {site.name}. All rights reserved.</span>
+      <div class="flex gap-5">
+        <a href="/privacy-policy/" class="no-underline" style="color: var(--muted);">Privacy</a>
+        <a href="/terms-of-use/" class="no-underline" style="color: var(--muted);">Terms</a>
+        <a href="/cookie-policy/" class="no-underline" style="color: var(--muted);">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>

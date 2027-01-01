@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rds-group-website",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rds-group-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "RESUMES",
+      "bucket_name": "rds-group-resumes"
+    }
+  ],
+  "vars": {
+    "SITE_URL": "https://rdsgrouporg.com",
+    "ADMIN_NOTIFY_EMAIL": "contact@rdsgrouporg.com",
+    "TURNSTILE_SITE_KEY": ""
+  },
+  "observability": {
+    "enabled": true
+  }
+}

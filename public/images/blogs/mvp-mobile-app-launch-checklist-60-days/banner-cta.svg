@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450">
+  <defs>
+    <linearGradient id="cb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="450" rx="24" fill="url(#cb)" stroke="#a78bfa" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="1060" cy="110" r="140" fill="#a78bfa" fill-opacity="0.14"/>
+  <text x="72" y="110" fill="#a78bfa" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="2">FREE 20-MINUTE CONSULTATION</text>
+  <text x="72" y="185" fill="#ffffff" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="42" font-weight="800">Planning an Android, iOS or Flutter App?</text>
+  <text x="72" y="242" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="22">Get an honest MVP roadmap, timeline &amp; cost breakdown from our engineers.</text>
+  <rect x="72" y="305" width="320" height="62" rx="14" fill="#a78bfa"/>
+  <text x="232" y="345" text-anchor="middle" fill="#0b1120" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800">Book Free Strategy Call →</text>
+  <text x="430" y="345" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="600">WhatsApp: +91 7376200473  ·  rdsgrouporg.com</text>
+</svg>

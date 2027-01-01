@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LottiePlayer from '../../components/LottiePlayer.astro';
+import LeadCta from '../../components/LeadCta.astro';
+
+const services = (await getCollection('services'))
+  .filter((s) => s.data.active)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const tech = services.filter((s) => s.data.category === 'Tech Services');
+const biz = services.filter((s) => s.data.category === 'Business Services');
+---
+
+<BaseLayout
+  title="IT & Digital Services — Web, Mobile Apps, Software & SEO | RDS Group"
+  description="Explore all 11 RDS Group services: Web Development, Mobile Apps, Custom ERP/CRM Software, UI/UX, E-Commerce, Support, Startup Setup, AI Transformation, Branding & SEO."
+>
+  <section class="hero-dark py-20 lg:py-24">
+    <img src="/media/tech_bg.webp" alt="" aria-hidden="true" class="hero-media-bg !opacity-25" />
+    <div class="hero-scrim"></div>
+    <div class="container-rds relative z-10 max-w-3xl text-center mx-auto">
+      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-white border border-white/25 mb-4">
+        11 Specialized Services
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">
+        Technology Solutions &amp; Digital Services
+      </h1>
+      <p class="text-lg text-slate-200">
+        From fast SEO-first websites and Flutter apps to custom ERP/CRM automation and lead-gen marketing — built for measurable ROI.
+      </p>
+    </div>
+  </section>
+
+  {[
+    { title: 'Tech Services', desc: 'Engineering, platforms, design systems & long-term technical reliability.', items: tech },
+    { title: 'Business & Growth Services', desc: 'Strategy, startup launches, automation, branding & SEO acquisition.', items: biz },
+  ].map((group) => (
+    <section class="py-16" style={group.title === 'Tech Services' ? 'background: var(--bg);' : 'background: var(--bg-subtle);'}>
+      <div class="container-rds">
+        <div class="mb-10 reveal">
+          <h2 class="text-3xl font-extrabold mb-2">{group.title}</h2>
+          <p style="color: var(--muted);">{group.desc}</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {group.items.map((s) => (
+            <article class="card-rds p-6 flex flex-col reveal">
+              <LottiePlayer src={s.data.lottie} label={`${s.data.title} animation`} class="w-24 h-24 mb-4" />
+              <h3 class="text-xl font-bold mb-2">{s.data.title}</h3>
+              <p class="text-sm leading-relaxed mb-4 flex-1" style="color: var(--muted);">{s.data.description}</p>
+              <ul class="space-y-1.5 text-sm mb-5 list-none p-0" style="color: var(--text-secondary);">
+                {s.data.highlights.map((h) => (
+                  <li class="flex items-start gap-2"><span style="color: var(--accent);">✓</span><span>{h.title}</span></li>
+                ))}
+              </ul>
+              <a href={`/services/${s.id}/`} class="btn-outline-rds !py-2.5 text-sm mt-auto">
+                Explore {s.data.title} →
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <div class="container-rds pt-12">
+    <LeadCta />
+  </div>
+</BaseLayout>

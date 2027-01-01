@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../content/settings/site.json';
+---
+
+<BaseLayout title={`Terms of Use — ${site.name}`} description={`Terms and conditions governing use of the ${site.name} website and content.`}>
+  <section class="py-16">
+    <div class="container-rds max-w-3xl blog-prose">
+      <h1>Terms of Use</h1>
+      <p><strong>Last updated:</strong> December 28, 2026</p>
+      <p>By accessing {site.domain}, you agree to these terms of use.</p>
+      <h2>Intellectual Property</h2>
+      <p>All articles, branding, designs, animations, and code published by {site.name} are protected by copyright and may not be republished without permission.</p>
+      <h2>Informational Content</h2>
+      <p>Pricing ranges, timelines, and SEO guides published in our blog are general estimates for educational purposes and do not constitute binding proposals until confirmed in writing.</p>
+      <h2>Contact</h2>
+      <p>Questions about these terms? Reach us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

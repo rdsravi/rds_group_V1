@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../content/settings/site.json';
+---
+
+<BaseLayout title={`Cookie Policy — ${site.name}`} description={`How ${site.name} uses essential browser storage and cookieless analytics.`}>
+  <section class="py-16">
+    <div class="container-rds max-w-3xl blog-prose">
+      <h1>Cookie Policy</h1>
+      <p><strong>Last updated:</strong> December 28, 2026</p>
+      <p>This website minimizes cookies and prioritizes visitor privacy.</p>
+      <h2>Essential Browser Storage</h2>
+      <ul>
+        <li><code>rds-theme</code>: Stores your light or dark theme preference locally in your browser.</li>
+      </ul>
+      <h2>Analytics &amp; Security</h2>
+      <p>We use Cloudflare Web Analytics (cookieless) and Cloudflare Turnstile for spam protection on forms.</p>
+      <h2>Contact</h2>
+      <p>Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

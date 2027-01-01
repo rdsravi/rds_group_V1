@@ -1,0 +1,28 @@
+{
+  "name": "rds-group-v2",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "cf:deploy": "astro build && wrangler deploy",
+    "cf:d1:init": "wrangler d1 execute rds-group-db --remote --file=./db/schema.sql",
+    "cf:d1:local": "wrangler d1 execute rds-group-db --local --file=./db/schema.sql",
+    "cf:d1:seed": "wrangler d1 execute rds-group-db --remote --file=./db/seed_content.sql",
+    "cf:d1:seed:local": "wrangler d1 execute rds-group-db --local --file=./db/seed_content.sql"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.4.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.10.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250601.0",
+    "typescript": "^5.8.0"
+  }
+}

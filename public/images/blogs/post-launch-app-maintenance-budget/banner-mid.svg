@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+  <defs>
+    <linearGradient id="mb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2e1065"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="500" rx="24" fill="url(#mb)"/>
+  <rect x="56" y="56" width="320" height="388" rx="20" fill="#ffffff" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="216" y="218" text-anchor="middle" fill="#a78bfa" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="78" font-weight="800">40%</text>
+  <text x="216" y="275" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700">Key Benchmark</text>
+  <text x="216" y="318" text-anchor="middle" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="18">average cost saved with Flutter</text>
+  <text x="430" y="135" fill="#a78bfa" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="2">STRATEGIC TAKEAWAY · MOBILE APPS</text>
+  <text x="430" y="205" fill="#ffffff" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="38" font-weight="800">Turn Insight Into Measurable ROI</text>
+  <text x="430" y="265" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="22">1. Fix technical &amp; UX bottlenecks before scaling spend</text>
+  <text x="430" y="308" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="22">2. Build fast, secure, mobile-first foundations</text>
+  <text x="430" y="351" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="22">3. Measure leads, conversion rates &amp; real revenue</text>
+  <rect x="430" y="388" width="360" height="50" rx="12" fill="#a78bfa"/>
+  <text x="610" y="421" text-anchor="middle" fill="#0b1120" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800">RDS Group · Mobile App Development</text>
+</svg>

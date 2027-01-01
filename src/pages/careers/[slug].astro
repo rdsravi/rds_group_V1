@@ -1,0 +1,148 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import site from '../../content/settings/site.json';
+
+export async function getStaticPaths() {
+  const jobs = (await getCollection('careers')).filter((j) => j.data.active);
+  return jobs.map((job) => ({ params: { slug: job.id }, props: { job } }));
+}
+
+const { job } = Astro.props;
+const { Content } = await render(job);
+
+const jobSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'JobPosting',
+  title: job.data.role,
+  description: job.data.summary,
+  datePosted: job.data.postedDate.toISOString().split('T')[0],
+  employmentType: job.data.type.toUpperCase().replace('-', '_'),
+  hiringOrganization: { '@type': 'Organization', name: site.name, sameAs: site.domain },
+  jobLocation: {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: site.address.city,
+      addressRegion: site.address.state,
+      addressCountry: site.address.countryCode,
+    },
+  },
+};
+---
+
+<BaseLayout title={`${job.data.role} — Careers | RDS Group`} description={job.data.summary} schemas={[jobSchema]}>
+  <section class="hero-dark py-16 lg:py-20">
+    <img src="/media/wave.webp" alt="" aria-hidden="true" class="hero-media-bg !opacity-25" />
+    <div class="hero-scrim"></div>
+    <div class="container-rds relative z-10 max-w-3xl">
+      <a href="/careers/" class="inline-flex items-center gap-1 text-sm font-semibold text-slate-200 hover:text-white no-underline mb-4">
+        ← Back to All Careers
+      </a>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-3">{job.data.role}</h1>
+      <p class="text-base text-slate-200">
+        📍 {job.data.location} · 💼 {job.data.type} · ⏳ {job.data.experience}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container-rds grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-7 space-y-8">
+        <div>
+          <h2 class="text-2xl font-bold mb-4">Job Description</h2>
+          <div class="blog-prose max-w-none"><Content /></div>
+        </div>
+        {job.data.requirements.length > 0 && (
+          <div>
+            <h2 class="text-2xl font-bold mb-4">Requirements</h2>
+            <ul class="space-y-2.5 list-none p-0 text-[15px]" style="color: var(--text-secondary);">
+              {job.data.requirements.map((r) => (
+                <li class="flex items-start gap-2.5">
+                  <span style="color: var(--accent);" class="font-bold">✓</span>
+                  <span>{r}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <aside class="lg:col-span-5 card-rds p-6 sm:p-8 lg:sticky lg:top-24">
+        <h2 class="text-2xl font-bold mb-1">Apply for This Role</h2>
+        <p class="text-sm mb-6" style="color: var(--muted);">Upload your PDF/DOC/DOCX resume (max 5 MB). Saved securely via Cloudflare R2.</p>
+
+        <form id="careerApplyForm" class="space-y-4">
+          <input type="hidden" name="job_slug" value={job.id} />
+          <input type="hidden" name="job_role" value={job.data.role} />
+          <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" />
+
+          <div>
+            <label for="appName" class="block text-sm font-semibold mb-1.5">Full Name *</label>
+            <input id="appName" name="name" type="text" required class="input-rds" placeholder="Your full name" />
+          </div>
+          <div>
+            <label for="appEmail" class="block text-sm font-semibold mb-1.5">Email Address *</label>
+            <input id="appEmail" name="email" type="email" required class="input-rds" placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="appPhone" class="block text-sm font-semibold mb-1.5">Phone / WhatsApp *</label>
+            <input id="appPhone" name="phone" type="tel" required class="input-rds" placeholder="+91 98765 43210" />
+          </div>
+          <div>
+            <label for="appResume" class="block text-sm font-semibold mb-1.5">Resume (PDF/DOC/DOCX, max 5 MB) *</label>
+            <input id="appResume" name="resume" type="file" accept=".pdf,.doc,.docx" required class="input-rds !py-2" />
+          </div>
+          <div>
+            <label for="appMsg" class="block text-sm font-semibold mb-1.5">Why should we hire you?</label>
+            <textarea id="appMsg" name="message" rows="3" class="input-rds" placeholder="Share links, portfolio, or relevant projects..."></textarea>
+          </div>
+          <button type="submit" id="applyBtn" class="btn-primary-rds w-full">Submit Application →</button>
+          <p id="applyStatus" class="text-sm font-semibold min-h-[1.25rem]" role="status" aria-live="polite"></p>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('careerApplyForm');
+      var btn = document.getElementById('applyBtn');
+      var status = document.getElementById('applyStatus');
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fd = new FormData(form);
+        var file = fd.get('resume');
+        if (file && file.size > 5 * 1024 * 1024) {
+          status.textContent = 'Resume file must be 5 MB or smaller.';
+          status.style.color = 'var(--danger)';
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Submitting...';
+        status.textContent = '';
+        fetch('/api/apply', { method: 'POST', body: fd })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res.status === 'ok') {
+              status.textContent = res.message || 'Application received! Thank you.';
+              status.style.color = 'var(--success)';
+              form.reset();
+            } else {
+              status.textContent = res.message || 'Could not submit application.';
+              status.style.color = 'var(--danger)';
+            }
+          })
+          .catch(function () {
+            status.textContent = 'Network error. Please retry or email your resume directly.';
+            status.style.color = 'var(--danger)';
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.textContent = 'Submit Application →';
+          });
+      });
+    })();
+  </script>
+</BaseLayout>

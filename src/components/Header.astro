@@ -1,0 +1,273 @@
+---
+import site from '../content/settings/site.json';
+
+interface ServiceItem {
+  slug: string;
+  title: string;
+  icon: string;
+  lottie: string;
+  category: string;
+}
+
+interface Props {
+  services: ServiceItem[];
+  currentPath: string;
+}
+
+const { services, currentPath } = Astro.props;
+const techServices = services.filter((s) => s.category === 'Tech Services');
+const bizServices = services.filter((s) => s.category === 'Business Services');
+
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+
+<header
+  class="fixed top-0 left-0 right-0 z-50 h-[72px] border-b backdrop-blur-md transition-colors"
+  style="background-color: var(--header-bg); border-color: var(--border-subtle);"
+>
+  <div class="container-rds h-full flex items-center justify-between gap-4">
+    <!-- Brand -->
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border cursor-pointer"
+        style="border-color: var(--border); color: var(--text); background: var(--surface-elevated);"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <a href="/" class="flex items-center gap-2.5 no-underline group">
+        <img
+          src="/images/brand/logo.webp"
+          alt="RDS Group logo"
+          width="42"
+          height="42"
+          class="w-10 h-10 rounded-full object-contain logo-animate bg-white/90 p-0.5 shadow-sm"
+        />
+        <span
+          class="text-lg font-extrabold tracking-tight"
+          style="font-family: var(--font-display); color: var(--text);"
+        >
+          {site.name}
+        </span>
+      </a>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
+      <a
+        href="/"
+        class={`px-3 py-2 rounded-lg text-[15px] font-semibold no-underline transition-colors ${isActive('/') ? 'nav-active' : ''}`}
+        style={`color: ${isActive('/') ? 'var(--accent)' : 'var(--text)'};`}
+      >
+        Home
+      </a>
+      <a
+        href="/about/"
+        class="px-3 py-2 rounded-lg text-[15px] font-semibold no-underline transition-colors"
+        style={`color: ${isActive('/about/') ? 'var(--accent)' : 'var(--text)'};`}
+      >
+        About
+      </a>
+
+      <button
+        type="button"
+        data-mega-trigger="tech-mega"
+        aria-expanded="false"
+        aria-controls="tech-mega"
+        class="mega-trigger inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[15px] font-semibold cursor-pointer bg-transparent border-0 transition-colors"
+        style={`color: ${isActive('/services/') ? 'var(--accent)' : 'var(--text)'};`}
+      >
+        Tech Services
+        <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        data-mega-trigger="biz-mega"
+        aria-expanded="false"
+        aria-controls="biz-mega"
+        class="mega-trigger inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[15px] font-semibold cursor-pointer bg-transparent border-0 transition-colors"
+        style="color: var(--text);"
+      >
+        Business Services
+        <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+
+      <a
+        href="/case-studies/"
+        class="px-3 py-2 rounded-lg text-[15px] font-semibold no-underline transition-colors"
+        style={`color: ${isActive('/case-studies/') ? 'var(--accent)' : 'var(--text)'};`}
+      >
+        Work
+      </a>
+      <a
+        href="/blog/"
+        class="px-3 py-2 rounded-lg text-[15px] font-semibold no-underline transition-colors"
+        style={`color: ${isActive('/blog/') ? 'var(--accent)' : 'var(--text)'};`}
+      >
+        Blogs
+      </a>
+      <a
+        href="/careers/"
+        class="px-3 py-2 rounded-lg text-[15px] font-semibold no-underline transition-colors"
+        style={`color: ${isActive('/careers/') ? 'var(--accent)' : 'var(--text)'};`}
+      >
+        Careers
+      </a>
+      <a
+        href="/contact/"
+        class="px-3 py-2 rounded-lg text-[15px] font-semibold no-underline transition-colors"
+        style={`color: ${isActive('/contact/') ? 'var(--accent)' : 'var(--text)'};`}
+      >
+        Contact
+      </a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2.5">
+      <button
+        type="button"
+        id="themeToggle"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-lg border cursor-pointer transition-colors"
+        style="border-color: var(--border); background: var(--surface-elevated); color: var(--text);"
+        aria-label="Toggle dark and light theme"
+      >
+        <span class="theme-icon-light text-base" aria-hidden="true">🌙</span>
+        <span class="theme-icon-dark text-base hidden" aria-hidden="true">☀️</span>
+      </button>
+
+      <a href="/contact/" class="hidden sm:inline-flex btn-primary-rds !py-2.5 !px-4 !text-sm">
+        Free Quote
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Desktop Mega Menu: Tech Services (Lotties mounted lazily on open for zero initial load cost!) -->
+<div
+  id="tech-mega"
+  class="mega-panel hidden fixed top-[72px] left-0 right-0 z-40 border-b shadow-xl backdrop-blur-lg"
+  style="background-color: var(--header-bg); border-color: var(--border);"
+  role="region"
+  aria-label="Tech Services menu"
+>
+  <div class="container-rds py-8">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-lg font-bold m-0">Tech Services</h2>
+      <a href="/services/" class="text-sm font-semibold no-underline">View all services →</a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      {techServices.map((s) => (
+        <a
+          href={`/services/${s.slug}/`}
+          class="flex items-center gap-3.5 p-3.5 rounded-xl border no-underline transition-all hover:-translate-y-0.5"
+          style="background: var(--surface-elevated); border-color: var(--border-subtle); color: var(--text);"
+        >
+          <div
+            class="mega-lottie-slot w-14 h-14 shrink-0 rounded-lg flex items-center justify-center text-2xl overflow-hidden"
+            style="background: var(--surface);"
+            data-mega-lottie={s.lottie}
+          >
+            <span aria-hidden="true">{s.icon}</span>
+          </div>
+          <span class="font-semibold text-[15px]">{s.title}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
+
+<!-- Desktop Mega Menu: Business Services -->
+<div
+  id="biz-mega"
+  class="mega-panel hidden fixed top-[72px] left-0 right-0 z-40 border-b shadow-xl backdrop-blur-lg"
+  style="background-color: var(--header-bg); border-color: var(--border);"
+  role="region"
+  aria-label="Business Services menu"
+>
+  <div class="container-rds py-8">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-lg font-bold m-0">Business Services</h2>
+      <a href="/services/" class="text-sm font-semibold no-underline">View all services →</a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      {bizServices.map((s) => (
+        <a
+          href={`/services/${s.slug}/`}
+          class="flex items-center gap-3.5 p-3.5 rounded-xl border no-underline transition-all hover:-translate-y-0.5"
+          style="background: var(--surface-elevated); border-color: var(--border-subtle); color: var(--text);"
+        >
+          <div
+            class="mega-lottie-slot w-14 h-14 shrink-0 rounded-lg flex items-center justify-center text-2xl overflow-hidden"
+            style="background: var(--surface);"
+            data-mega-lottie={s.lottie}
+          >
+            <span aria-hidden="true">{s.icon}</span>
+          </div>
+          <span class="font-semibold text-[15px]">{s.title}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Drawer -->
+<div
+  id="mobileNav"
+  class="hidden lg:hidden fixed inset-0 top-[72px] z-40 overflow-y-auto border-t"
+  style="background-color: var(--bg); border-color: var(--border);"
+  role="dialog"
+  aria-label="Mobile navigation"
+>
+  <nav class="container-rds py-6 flex flex-col gap-2">
+    <a href="/" class="px-4 py-3 rounded-xl font-semibold no-underline" style="color: var(--text); background: var(--surface);">Home</a>
+    <a href="/about/" class="px-4 py-3 rounded-xl font-semibold no-underline" style="color: var(--text); background: var(--surface);">About Us</a>
+
+    <details class="rounded-xl overflow-hidden" style="background: var(--surface);">
+      <summary class="px-4 py-3 font-semibold cursor-pointer" style="color: var(--text);">Tech Services</summary>
+      <div class="px-3 pb-3 flex flex-col gap-1">
+        {techServices.map((s) => (
+          <a href={`/services/${s.slug}/`} class="px-3 py-2 rounded-lg text-sm font-medium no-underline" style="color: var(--text-secondary);">
+            {s.icon} {s.title}
+          </a>
+        ))}
+      </div>
+    </details>
+
+    <details class="rounded-xl overflow-hidden" style="background: var(--surface);">
+      <summary class="px-4 py-3 font-semibold cursor-pointer" style="color: var(--text);">Business Services</summary>
+      <div class="px-3 pb-3 flex flex-col gap-1">
+        {bizServices.map((s) => (
+          <a href={`/services/${s.slug}/`} class="px-3 py-2 rounded-lg text-sm font-medium no-underline" style="color: var(--text-secondary);">
+            {s.icon} {s.title}
+          </a>
+        ))}
+      </div>
+    </details>
+
+    <a href="/case-studies/" class="px-4 py-3 rounded-xl font-semibold no-underline" style="color: var(--text); background: var(--surface);">Case Studies</a>
+    <a href="/blog/" class="px-4 py-3 rounded-xl font-semibold no-underline" style="color: var(--text); background: var(--surface);">Blogs</a>
+    <a href="/careers/" class="px-4 py-3 rounded-xl font-semibold no-underline" style="color: var(--text); background: var(--surface);">Careers</a>
+    <a href="/contact/" class="px-4 py-3 rounded-xl font-semibold no-underline" style="color: var(--text); background: var(--surface);">Contact</a>
+
+    <a href="/contact/" class="btn-primary-rds mt-3">Start Your Project →</a>
+  </nav>
+</div>
+
+<style>
+  [data-theme="dark"] .theme-icon-light { display: none; }
+  [data-theme="dark"] .theme-icon-dark { display: inline; }
+  .mega-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+</style>

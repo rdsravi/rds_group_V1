@@ -1,0 +1,25 @@
+# Old V1 HTML URLs -> New clean SEO URLs (301 Permanent)
+/index.html                /                                    301
+/about.html                /about/                              301
+/services.html             /services/                           301
+/blogs.html                /blog/                               301
+/blog.html                 /blog/                               301
+/career.html               /careers/                            301
+/contact.html              /contact/                            301
+
+# Old V1 Service pages -> Keyword-rich SEO URLs (301 Permanent)
+/services/web.html         /services/web-development/           301
+/services/mobile.html      /services/mobile-app-development/    301
+/services/custom.html      /services/custom-software/           301
+/services/uiux.html        /services/ui-ux-design/              301
+/services/ecom.html        /services/ecommerce-development/     301
+/services/maint.html       /services/support-maintenance/       301
+/services/startup.html     /services/startup-setup/             301
+/services/digital.html     /services/digital-transformation/    301
+/services/consult.html     /services/business-consulting/       301
+/services/brand.html       /services/branding-identity/         301
+/services/market.html      /services/marketing-strategy/        301
+
+# Old admin login -> New Cloudflare Access admin dashboard
+/admin/login.html          /admin/                              301
+/admin/index.html          /admin/                              301

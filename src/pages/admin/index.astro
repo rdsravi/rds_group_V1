@@ -1,0 +1,279 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Admin Login & Control Panel — RDS Group"
+  description="Secure login-protected admin dashboard controlling all RDS Group website content, blogs, services, careers, media, and leads."
+  noindex={true}
+>
+  <!-- AUTH GATE: Shown until session is verified via GET /api/auth/me -->
+  <section id="authGate" class="min-h-[calc(100vh-140px)] flex items-center justify-center py-12 px-4">
+    <div class="w-full max-w-md card-rds p-8 space-y-6">
+      <div class="text-center space-y-2">
+        <img src="/images/brand/logo.webp" alt="RDS Group" width="56" height="56" class="w-14 h-14 mx-auto rounded-full bg-white p-1 shadow-sm" />
+        <h1 id="authTitle" class="text-2xl font-extrabold m-0">RDS Group Admin</h1>
+        <p id="authSubtitle" class="text-sm m-0" style="color: var(--muted);">Checking session...</p>
+      </div>
+
+      <!-- First-Time Setup Form (only shown when D1 admins table is empty) -->
+      <form id="setupForm" class="hidden space-y-4">
+        <div class="p-3 rounded-xl text-xs font-medium border" style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--text);">
+          <strong>First-Time Setup:</strong> No owner account exists yet. Create your secure admin account below (password hashed with PBKDF2-SHA256 in D1).
+        </div>
+        <div>
+          <label for="setupName" class="block text-sm font-semibold mb-1">Full Name</label>
+          <input id="setupName" name="name" type="text" required class="input-rds" placeholder="Ravi Prakash" />
+        </div>
+        <div>
+          <label for="setupEmail" class="block text-sm font-semibold mb-1">Owner Email</label>
+          <input id="setupEmail" name="email" type="email" required class="input-rds" placeholder="admin@rdsgrouporg.com" />
+        </div>
+        <div>
+          <label for="setupPassword" class="block text-sm font-semibold mb-1">Strong Password (min 10 chars)</label>
+          <input id="setupPassword" name="password" type="password" minlength="10" required class="input-rds" placeholder="••••••••••" />
+        </div>
+        <button type="submit" class="btn-primary-rds w-full">Create Owner Account →</button>
+        <p id="setupError" class="text-xs font-semibold min-h-[1rem]" style="color: var(--danger);"></p>
+      </form>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="hidden space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-sm font-semibold mb-1">Email Address</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="username" required class="input-rds" placeholder="admin@rdsgrouporg.com" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-sm font-semibold mb-1">Password</label>
+          <div class="relative">
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required class="input-rds !pr-16" placeholder="••••••••••" />
+            <button type="button" id="togglePwBtn" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold px-2 py-1 rounded bg-transparent border-0 cursor-pointer" style="color: var(--accent);">Show</button>
+          </div>
+        </div>
+        <button type="submit" id="loginBtn" class="btn-primary-rds w-full">Sign In to Dashboard →</button>
+        <p id="loginError" class="text-xs font-semibold min-h-[1rem]" style="color: var(--danger);"></p>
+      </form>
+
+      <!-- Offline / Local hint -->
+      <div id="offlineHint" class="hidden p-4 rounded-xl border text-xs leading-relaxed space-y-2" style="background: var(--surface); border-color: var(--border); color: var(--text-secondary);">
+        <strong class="block" style="color: var(--text);">Worker API not connected on this server.</strong>
+        <p class="m-0">To run the live login &amp; database dashboard locally, run <code>npx wrangler dev</code> after initializing D1 (<code>npm run cf:d1:local &amp;&amp; npm run cf:d1:seed:local</code>), or deploy to Cloudflare Workers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHENTICATED ADMIN SHELL -->
+  <section id="adminApp" class="hidden min-h-[calc(100vh-72px)]" style="background: var(--bg-subtle);">
+    <div class="container-rds py-6 lg:py-8">
+      <!-- Top Bar -->
+      <div class="card-rds p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="/images/brand/logo.webp" alt="RDS Group" width="38" height="38" class="w-9 h-9 rounded-full bg-white p-0.5" />
+          <div>
+            <h1 class="text-lg font-extrabold m-0 leading-tight">RDS Group Control Panel</h1>
+            <p id="adminWho" class="text-xs m-0" style="color: var(--muted);">Signed in</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="deployBtn" class="btn-outline-rds !py-2 !px-3 text-xs">🚀 Rebuild Live Site</button>
+          <a href="/api/admin/export" class="btn-outline-rds !py-2 !px-3 text-xs">⬇ Backup JSON</a>
+          <a href="/" target="_blank" class="btn-outline-rds !py-2 !px-3 text-xs">View Site ↗</a>
+          <button type="button" id="logoutBtn" class="btn-primary-rds !py-2 !px-3 text-xs">Logout</button>
+        </div>
+      </div>
+
+      <div id="globalToast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] px-5 py-3 rounded-xl shadow-2xl text-sm font-semibold" style="background: var(--text); color: var(--bg);"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Sidebar Navigation -->
+        <aside class="lg:col-span-3 card-rds p-3 lg:sticky lg:top-24">
+          <nav id="adminNav" class="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0" aria-label="Admin sections">
+            {[
+              ['dashboard', '📊 Dashboard'],
+              ['settings', '⚙️ Site Settings'],
+              ['blogs', '📝 Blogs (100+)'],
+              ['services', '🧩 Services (11+)'],
+              ['careers', '💼 Careers'],
+              ['cases', '🏆 Case Studies'],
+              ['media', '🖼️ Media Library'],
+              ['leads', '📬 Contact Leads'],
+              ['applications', '📄 Job Applications'],
+              ['subscribers', '📧 Subscribers'],
+              ['security', '🔐 Security & Users'],
+            ].map(([id, label], i) => (
+              <button
+                type="button"
+                data-tab={id}
+                class={`admin-nav-btn whitespace-nowrap text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold border-0 cursor-pointer transition-colors ${i === 0 ? 'nav-on' : ''}`}
+                style={i === 0 ? 'background: var(--accent); color: var(--accent-contrast);' : 'background: transparent; color: var(--text);'}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
+        </aside>
+
+        <!-- Active Module Content -->
+        <div class="lg:col-span-9 space-y-6 min-w-0">
+          <!-- DASHBOARD -->
+          <div id="tab-dashboard" class="admin-tab-panel space-y-6">
+            <div id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+            <div class="card-rds p-6">
+              <h2 class="text-lg font-bold mb-4">Recent Admin Activity</h2>
+              <div id="auditList" class="text-sm space-y-2" style="color: var(--text-secondary);"></div>
+            </div>
+          </div>
+
+          <!-- SITE SETTINGS -->
+          <div id="tab-settings" class="admin-tab-panel hidden card-rds p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xl font-bold m-0">Global Site Settings</h2>
+              <button type="button" id="saveSettingsBtn" class="btn-primary-rds !py-2 text-sm">Save Settings</button>
+            </div>
+            <form id="settingsForm" class="space-y-4"></form>
+          </div>
+
+          <!-- BLOGS -->
+          <div id="tab-blogs" class="admin-tab-panel hidden space-y-5">
+            <div class="card-rds p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl font-bold m-0">Blogs Manager (100+ Articles)</h2>
+                <button type="button" id="newBlogBtn" class="btn-primary-rds !py-2 text-sm">+ New Blog Post</button>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <input id="blogFilterQ" type="search" placeholder="Search title or slug..." class="input-rds !py-2 text-sm flex-1 min-w-[200px]" />
+                <select id="blogFilterPillar" class="input-rds !py-2 text-sm w-auto">
+                  <option value="All">All Pillars</option>
+                  <option>Web Development & E-Commerce</option>
+                  <option>Mobile App Development</option>
+                  <option>Custom Software & Automation</option>
+                  <option>AI, Cloud & Security</option>
+                  <option>UI/UX, SEO & Marketing</option>
+                </select>
+                <select id="blogFilterStatus" class="input-rds !py-2 text-sm w-auto">
+                  <option value="">All Status</option>
+                  <option value="live">Live</option>
+                  <option value="draft">Draft / Scheduled</option>
+                </select>
+              </div>
+              <div id="blogsList" class="overflow-x-auto text-sm"></div>
+            </div>
+          </div>
+
+          <!-- SERVICES -->
+          <div id="tab-services" class="admin-tab-panel hidden card-rds p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-xl font-bold m-0">Services Manager</h2>
+              <button type="button" id="newServiceBtn" class="btn-primary-rds !py-2 text-sm">+ New Service</button>
+            </div>
+            <div id="servicesList" class="space-y-3 text-sm"></div>
+          </div>
+
+          <!-- CAREERS -->
+          <div id="tab-careers" class="admin-tab-panel hidden card-rds p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-xl font-bold m-0">Careers &amp; Job Openings</h2>
+              <button type="button" id="newCareerBtn" class="btn-primary-rds !py-2 text-sm">+ New Job Role</button>
+            </div>
+            <div id="careersList" class="space-y-3 text-sm"></div>
+          </div>
+
+          <!-- CASE STUDIES -->
+          <div id="tab-cases" class="admin-tab-panel hidden card-rds p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-xl font-bold m-0">Case Studies / Portfolio</h2>
+              <button type="button" id="newCaseBtn" class="btn-primary-rds !py-2 text-sm">+ New Case Study</button>
+            </div>
+            <div id="casesList" class="space-y-3 text-sm"></div>
+          </div>
+
+          <!-- MEDIA LIBRARY -->
+          <div id="tab-media" class="admin-tab-panel hidden card-rds p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-xl font-bold m-0">R2 Media Library (Banners &amp; Thumbnails)</h2>
+              <label class="btn-primary-rds !py-2 text-sm cursor-pointer">
+                + Upload Image
+                <input id="mediaUploadInput" type="file" accept="image/webp,image/png,image/jpeg,image/svg+xml,image/gif" class="hidden" />
+              </label>
+            </div>
+            <div id="mediaGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+          </div>
+
+          <!-- CONTACT LEADS -->
+          <div id="tab-leads" class="admin-tab-panel hidden card-rds p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-xl font-bold m-0">Contact Leads CRM</h2>
+              <button type="button" id="exportLeadsBtn" class="btn-outline-rds !py-2 text-xs">Export CSV</button>
+            </div>
+            <div id="leadsList" class="overflow-x-auto text-sm"></div>
+          </div>
+
+          <!-- JOB APPLICATIONS -->
+          <div id="tab-applications" class="admin-tab-panel hidden card-rds p-6 space-y-4">
+            <h2 class="text-xl font-bold m-0">Job Applications &amp; Resumes</h2>
+            <div id="appsList" class="overflow-x-auto text-sm"></div>
+          </div>
+
+          <!-- SUBSCRIBERS -->
+          <div id="tab-subscribers" class="admin-tab-panel hidden card-rds p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-xl font-bold m-0">Newsletter Subscribers</h2>
+              <button type="button" id="exportSubsBtn" class="btn-outline-rds !py-2 text-xs">Export CSV</button>
+            </div>
+            <div id="subsList" class="overflow-x-auto text-sm"></div>
+          </div>
+
+          <!-- SECURITY & USERS -->
+          <div id="tab-security" class="admin-tab-panel hidden space-y-6">
+            <div class="card-rds p-6 space-y-4">
+              <h2 class="text-xl font-bold m-0">Change My Password</h2>
+              <form id="passwordForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Current Password</label>
+                  <input name="currentPassword" type="password" required class="input-rds !py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">New Password (10+ chars)</label>
+                  <input name="newPassword" type="password" minlength="10" required class="input-rds !py-2 text-sm" />
+                </div>
+                <button type="submit" class="btn-primary-rds !py-2.5 text-sm">Update Password</button>
+              </form>
+            </div>
+
+            <div class="card-rds p-6 space-y-4">
+              <h2 class="text-xl font-bold m-0">Admin Users</h2>
+              <div id="usersList" class="text-sm overflow-x-auto"></div>
+              <form id="newUserForm" class="pt-4 border-t grid grid-cols-1 sm:grid-cols-5 gap-3 items-end" style="border-color: var(--border-subtle);">
+                <input name="name" placeholder="Name" required class="input-rds !py-2 text-sm" />
+                <input name="email" type="email" placeholder="Email" required class="input-rds !py-2 text-sm" />
+                <input name="password" type="password" minlength="10" placeholder="Password (10+)" required class="input-rds !py-2 text-sm" />
+                <select name="role" class="input-rds !py-2 text-sm">
+                  <option value="editor">Editor</option>
+                  <option value="owner">Owner</option>
+                </select>
+                <button type="submit" class="btn-primary-rds !py-2.5 text-sm">+ Add User</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REUSABLE EDITOR MODAL (Used for Blogs, Services, Careers, Case Studies) -->
+  <div id="editorModal" class="hidden fixed inset-0 z-[100] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-rds w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b flex items-center justify-between" style="border-color: var(--border);">
+        <h2 id="editorTitle" class="text-xl font-extrabold m-0">Edit Item</h2>
+        <button type="button" id="editorClose" class="w-9 h-9 rounded-lg border cursor-pointer font-bold" style="border-color: var(--border); background: var(--surface); color: var(--text);">✕</button>
+      </div>
+      <div id="editorBody" class="p-6 overflow-y-auto space-y-4 flex-1"></div>
+      <div class="px-6 py-4 border-t flex items-center justify-end gap-3" style="border-color: var(--border); background: var(--surface);">
+        <button type="button" id="editorCancel" class="btn-outline-rds !py-2 text-sm">Cancel</button>
+        <button type="button" id="editorSave" class="btn-primary-rds !py-2 text-sm">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js" defer></script>
+</BaseLayout>
