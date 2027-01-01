@@ -11,7 +11,9 @@
     "check": "astro check",
     "cf:deploy": "astro build && wrangler deploy",
     "cf:d1:init": "wrangler d1 execute rds-group-db --remote --file=./db/schema.sql",
-    "cf:d1:local": "wrangler d1 execute rds-group-db --local --file=./db/schema.sql"
+    "cf:d1:local": "wrangler d1 execute rds-group-db --local --file=./db/schema.sql",
+    "cf:d1:seed": "wrangler d1 execute rds-group-db --remote --file=./db/seed_content.sql",
+    "cf:d1:seed:local": "wrangler d1 execute rds-group-db --local --file=./db/seed_content.sql"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.4.0",
